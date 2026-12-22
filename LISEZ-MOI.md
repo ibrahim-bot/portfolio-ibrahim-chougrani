@@ -21,6 +21,8 @@ git push
 |---|---|
 | Les projets et leurs études de cas | `src/data/projets.js` |
 | Les expériences et la formation | `src/data/parcours.js` |
+| Le dessin et l'animation d'une expérience | `src/templates/univers.js` et `src/js/univers.js` |
+| La vitesse du passage d'une expérience à l'autre | `src/js/parcours.js` (`LECTURE`, `PASSAGE`, `UNITE`) |
 | Les technologies | `src/data/stack.js` |
 | Les chiffres du tableau de bord | `src/data/prospection.js` |
 | Les autres textes, l'e-mail, les liens | `index.html` |

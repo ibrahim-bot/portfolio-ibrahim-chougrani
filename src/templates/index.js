@@ -1,31 +1,46 @@
 // Fabrique le HTML des listes à partir de src/data. Exécuté par Vite au moment du build :
 // tout le contenu est donc dans la page, lisible sans JavaScript et par les moteurs de recherche.
 import { CATEGORIES, PROJETS } from '../data/projets.js'
-import { EXPERIENCES, FORMATIONS } from '../data/parcours.js'
+import { PARCOURS } from '../data/parcours.js'
 import { PRIORITES, RESULTATS, TOTAUX, TOTAL, nombre, somme } from '../data/prospection.js'
-import { STACK } from '../data/stack.js'
+import { COMPLEMENTAIRES, PRINCIPALES } from '../data/stack.js'
+import { architecture } from './architecture.js'
 import { SCHEMAS, extrait } from './schemas.js'
+import { UNIVERS } from './univers.js'
 
 const liste = (items, classe = '') => `<ul${classe ? ` class="${classe}"` : ''}>${items.map((t) => `<li>${t}</li>`).join('')}</ul>`
 const image = ({ src, w, h, alt = '' }, plus = '') => `<img src="./img/${src}" width="${w}" height="${h}" alt="${alt}" loading="lazy" decoding="async"${plus}>`
 
 /* ------------------------------------------------------------ Expériences */
+// Une seule structure pour toutes les étapes ; seul le dessin change (src/templates/univers.js).
 const annees = ({ debut, fin }) => `<span class="annees" aria-hidden="true">${debut}${fin ? `<i></i>${fin}` : ''}</span>`
-const poste = (p) => `
-  <li class="poste${p.phare ? ' poste-phare' : ''}" data-tone="dark">
-    ${annees(p)}
-    <div class="poste-qui">
-      <h3>${p.entreprise}</h3>
-      <p class="poste-role">${p.poste}</p>
-      <p class="poste-quand">${p.periode}<br>${p.lieu}</p>
+const etape = (p) => `
+  <li class="px px-${p.id}" id="xp-${p.id}" data-univers="${p.id}">
+    <div class="px-texte">
+      <p class="px-date">${annees(p)}<span class="px-nature">${p.nature}</span></p>
+      <h3>${p.nom}</h3>
+      <p class="px-poste"><strong>${p.poste}</strong><span>${p.periode}, ${p.lieu}</span></p>
+      <p class="px-intro">${p.intro}</p>
+      <div class="px-details">
+        <div>
+          <h4>${p.nature === 'Formation' ? 'Au programme' : 'Missions'}</h4>
+          ${liste(p.missions, 'missions')}
+        </div>
+        <div>
+          <div><h4>Contexte</h4><p>${p.contexte}</p></div>
+          <div><h4>Technologies</h4><p>${p.technologies.join(', ')}</p></div>
+          ${p.liens ? `<p class="px-liens">${p.liens.map((l) => `<a href="#projet-${l.projet}" data-projet="${l.projet}" aria-haspopup="dialog">${l.texte}</a>`).join('')}</p>` : ''}
+        </div>
+      </div>
     </div>
-    <div class="poste-quoi">
-      <p>${p.contexte}</p>
-      ${p.missions ? liste(p.missions, 'missions') : ''}
-      <p class="env"><span class="sr">Environnement : </span>${p.environnement.join(', ')}</p>
+    <div class="px-visuel">
+      <p class="px-fait"><b>${p.fait.grand}</b> <span>${p.fait.texte}</span></p>
+      <div class="px-dessin">${UNIVERS[p.id]()}</div>
     </div>
-    ${p.phare ? `<div class="poste-visuel"><p><b>40+</b> magasins et une centrale utilisent la solution</p>${SCHEMAS.reseau()}</div>` : ''}
+    <span class="px-voile" aria-hidden="true"></span>
   </li>`
+const rail = () =>
+  PARCOURS.map((p) => `<a href="#xp-${p.id}"><i aria-hidden="true"></i><b>${p.court}</b>${p.nature === 'Formation' ? 'Formation, ' : ''}${p.debut}${p.fin ? `–${p.fin}` : ''}</a>`).join('')
 
 /* ------------------------------------------------------------ Réalisations */
 const filtres = () =>
@@ -34,26 +49,47 @@ const filtres = () =>
     return `<button type="button" data-filtre="${id}" aria-pressed="${id === 'tous'}">${nom}<sup>${n}</sup></button>`
   }).join('')
 
+const lien = (p, contenu, plus = '') => `<a href="#projet-${p.id}" data-projet="${p.id}" aria-haspopup="dialog"${plus}>${contenu}</a>`
+const type = (p) => `${p.type}${p.statut ? `, ${p.statut.toLowerCase()}` : ''}`
+
 const media = ({ visuel, nom }) => {
-  if (!visuel) return ''
-  if (visuel.schema) return `<div class="tuile-media">${SCHEMAS[visuel.schema]()}</div>`
-  const mobile = visuel.mobile ? `<img class="tuile-mobile" src="./img/${visuel.mobile}" width="780" height="1688" alt="" loading="lazy" decoding="async">` : ''
-  return `<div class="tuile-media"><img src="./img/${visuel.image}" width="${visuel.w}" height="${visuel.h}" alt="Aperçu du projet ${nom}" loading="lazy" decoding="async" style="object-position:${visuel.position}">${mobile}</div>`
+  if (visuel.schema) return SCHEMAS[visuel.schema]()
+  const principal = `<img src="./img/${visuel.image}" width="${visuel.w}" height="${visuel.h}" alt="Aperçu du projet ${nom}" loading="lazy" decoding="async" style="object-position:${visuel.position}">`
+  const second = visuel.second ? `<img class="media-second" src="./img/${visuel.second}" width="1600" height="811" alt="" loading="lazy" decoding="async">` : ''
+  const mobiles = (visuel.mobiles ?? []).map((m) => `<img class="media-mobile" src="./img/${m}" width="780" height="1688" alt="" loading="lazy" decoding="async">`).join('')
+  return principal + second + mobiles
 }
 
-const tuile = (p) => {
-  const corps = `
-      ${media(p)}
-      <div class="tuile-texte">
-        <h3>${p.nom}</h3>
-        <p class="tuile-type">${p.type}${p.statut ? `, ${p.statut.toLowerCase()}` : ''}</p>
-        <p class="tuile-accroche">${p.accroche}</p>
-      </div>`
-  const attrs = `class="tuile${p.visuel ? '' : ' tuile-ligne'}" data-categories="${p.categories.join(' ')}" style="--col:${p.taille}"`
-  return p.contexte
-    ? `<li ${attrs}><a href="#projet-${p.id}" data-projet="${p.id}" aria-haspopup="dialog" aria-label="${p.nom}, ${p.type} : lire l’étude de cas">${corps}<span class="tuile-lire" aria-hidden="true">Lire l’étude de cas</span></a></li>`
-    : `<li ${attrs}><div class="tuile-corps">${corps}</div></li>`
+// Projet majeur : grand visuel, et l'essentiel de l'étude de cas à côté.
+const majeur = (p) => `
+  <li class="projet majeur" data-categories="${p.categories.join(' ')}">
+    <div class="majeur-texte">
+      <p class="projet-type">${type(p)}</p>
+      <h3>${p.nom}</h3>
+      <p class="projet-accroche">${p.accroche}</p>
+      <dl>
+        <div><dt>Problème</dt><dd>${p.probleme}</dd></div>
+        <div><dt>Résultat</dt><dd>${p.resultat}</dd></div>
+        <div><dt>Technologies</dt><dd>${p.technologies.join(', ')}</dd></div>
+      </dl>
+      ${lien(p, 'Lire l’étude de cas', ` class="btn btn-ligne" aria-label="Lire l’étude de cas : ${p.nom}"`)}
+    </div>
+    ${p.visuel.tableau ? tableau() : lien(p, media(p), ' class="media" tabindex="-1" aria-hidden="true"')}
+  </li>`
+
+const moyen = (p) => `
+  <li class="projet moyen" data-categories="${p.categories.join(' ')}">
+    ${lien(p, `<div class="media">${media(p)}</div><div class="moyen-texte"><h3>${p.nom}</h3><p class="projet-type">${type(p)}</p><p class="projet-accroche">${p.accroche}</p></div>`)}
+  </li>`
+
+const compact = (p) => {
+  const corps = `<h3>${p.nom}</h3><p class="projet-type">${type(p)}</p><p class="projet-accroche">${p.accroche}</p>`
+  return `
+  <li class="projet compact" data-categories="${p.categories.join(' ')}">
+    ${p.contexte ? lien(p, `${corps}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h15M13 5l7 7-7 7"/></svg>`) : `<div>${corps}</div>`}
+  </li>`
 }
+const RANGS = { majeur, moyen, compact }
 
 const figure = (c) => `<figure${c.mobile ? ' class="mobile"' : ''}>${image(c)}${c.legende ? `<figcaption>${c.legende}</figcaption>` : ''}</figure>`
 
@@ -108,22 +144,23 @@ const tableau = () => `
   </figure>`
 
 /* -------------------------------------------------------------- Stack */
-const stack = () =>
-  STACK.map(
-    ({ domaine, outils, aussi }) => `
+const principales = () =>
+  PRINCIPALES.map(
+    ({ domaine, outils }) => `
     <div class="domaine">
       <h3>${domaine}</h3>
-      <dl>${outils.map(({ nom, ou }) => `<div><dt>${nom}</dt><dd>${ou}</dd></div>`).join('')}</dl>
-      <p>Aussi pratiqués : ${aussi}.</p>
+      <dl>${outils.map(({ nom, avec, ou }) => `<div><dt>${nom}</dt><dd>${avec ? `<b>avec ${avec}</b>` : ''}${ou}</dd></div>`).join('')}</dl>
     </div>`
   ).join('')
+const complementaires = () => COMPLEMENTAIRES.map(({ nom, outils }) => `<div><h4>${nom}</h4><p>${outils.join(', ')}</p></div>`).join('')
 
 export const BLOCS = {
-  experiences: () => EXPERIENCES.map(poste).join(''),
-  formations: () => FORMATIONS.map(poste).join(''),
+  architecture,
+  parcours: () => PARCOURS.map(etape).join(''),
+  rail,
   filtres,
-  projets: () => PROJETS.map(tuile).join(''),
+  projets: () => PROJETS.map((p) => RANGS[p.rang](p)).join(''),
   etudes: () => PROJETS.filter((p) => p.contexte).map(etude).join(''),
-  tableau,
-  stack,
+  principales,
+  complementaires,
 }

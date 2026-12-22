@@ -4,38 +4,17 @@ import { PRIORITES, TOTAUX, TOTAL, nombre } from '../data/prospection.js'
 
 export const echapper = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
-// Une centrale au milieu, les magasins autour.
-const reseau = () => {
-  const anneaux = [
-    { n: 14, rx: 118, ry: 74, d: 0 },
-    { n: 27, rx: 208, ry: 132, d: 0.11 },
-  ]
-  let liens = ''
-  let points = ''
-  let i = 0
-  for (const { n, rx, ry, d } of anneaux)
-    for (let k = 0; k < n; k++, i++) {
-      const a = (k / n) * Math.PI * 2 + d
-      const x = (240 + Math.cos(a) * rx).toFixed(1)
-      const y = (160 + Math.sin(a) * ry).toFixed(1)
-      liens += `<path d="M240 160L${x} ${y}"${i % 5 === 0 ? ` class="actif" style="--i:${i % 7}"` : ''} pathLength="1"/>`
-      points += `<rect x="${x - 4.5}" y="${y - 4.5}" width="9" height="9" rx="1.5"/>`
-    }
-  return `<svg class="schema schema-reseau" viewBox="0 0 480 320" role="img" aria-label="Schéma : une centrale reliée à plus de 40 magasins">
-    <g class="liens">${liens}</g><g class="points">${points}</g>
-    <rect class="coeur" x="196" y="140" width="88" height="40" rx="6"/><text x="240" y="165" text-anchor="middle">Centrale</text>
-  </svg>`
-}
-
-// Les couches de la solution métier, de l'utilisateur à la base.
+// Les couches de la solution métier : ceux qui l'utilisent, l'application, la base.
 const couches = () => {
-  const boite = (x, y, w, h, texte, classe = '') => `<rect${classe ? ` class="${classe}"` : ''} x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/><text x="${x + w / 2}" y="${y + h / 2 + 5}" text-anchor="middle">${texte}</text>`
-  return `<svg class="schema schema-couches" viewBox="0 0 480 320" role="img" aria-label="Schéma : la centrale et plus de 40 magasins utilisent une application en VB.NET et C#, qui interroge une base Oracle en SQL et PL/SQL">
-    <path class="fil" d="M136 72V122M344 72V122M240 172V232"/>
-    ${boite(56, 26, 160, 46, 'Centrale')}${boite(264, 26, 160, 46, 'Plus de 40 magasins')}
-    ${boite(56, 122, 368, 50, 'Application en VB.NET et C#', 'coeur')}
-    <text class="petit" x="254" y="207">SQL, PL/SQL</text>
-    <path class="base" d="M140 246V280C140 302 340 302 340 280V246"/><ellipse class="base" cx="240" cy="246" rx="100" ry="16"/><text x="240" y="284" text-anchor="middle">Oracle</text>
+  const boite = (x, y, w, h, texte, classe = '') => `<rect${classe ? ` class="${classe}"` : ''} x="${x}" y="${y}" width="${w}" height="${h}" rx="7"/><text x="${x + w / 2}" y="${y + h / 2 + 6}" text-anchor="middle">${texte}</text>`
+  let magasins = ''
+  for (let i = 0; i < 42; i++) magasins += `<rect class="magasin" x="${306 + (i % 14) * 31}" y="${40 + Math.floor(i / 14) * 24}" width="22" height="15" rx="2"/>`
+  return `<svg class="schema schema-couches" viewBox="0 0 800 500" role="img" aria-label="Schéma : la centrale et plus de 40 magasins utilisent une application en VB.NET et C#, qui interroge une base Oracle en SQL et PL/SQL">
+    <path class="fil" d="M166 146V206M518 146V206M400 278V364"/>
+    ${boite(70, 34, 192, 112, 'Centrale')}<rect x="292" y="26" width="452" height="120" rx="7"/>${magasins}<text x="518" y="133" text-anchor="middle">Plus de 40 magasins</text>
+    ${boite(70, 206, 674, 72, 'Application en VB.NET et C#', 'coeur')}
+    <text class="petit" x="418" y="328">SQL, PL/SQL</text>
+    <path class="base" d="M250 386V440C250 478 550 478 550 440V386"/><ellipse class="base" cx="400" cy="386" rx="150" ry="24"/><text x="400" y="440" text-anchor="middle">Oracle</text>
   </svg>`
 }
 
@@ -126,4 +105,4 @@ export const extrait = ({ fichier, langage, source }) => `
 
 const irc = () => `<div class="schema schema-code" aria-hidden="true"><pre><code>${colorer(SOURCES.irc.split('\n').slice(0, 10).join('\n'), 'cpp')}</code></pre></div>`
 
-export const SCHEMAS = { reseau, couches, priorites, synchro, etiquettes, irc }
+export const SCHEMAS = { couches, priorites, synchro, etiquettes, irc }

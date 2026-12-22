@@ -14,6 +14,7 @@ import Lenis from 'lenis'
 import { initBackdrop } from './js/backdrop.js'
 import { initMenu } from './js/menu.js'
 import { initEtudes, initFiltres } from './js/realisations.js'
+import { initParcours } from './js/parcours.js'
 import { initTableau } from './js/tableau.js'
 import { signatureSVG } from './js/signature.js'
 
@@ -31,9 +32,13 @@ for (const el of $$('[data-signature]')) el.innerHTML = signatureSVG('', el.data
 
 /* ---------------------------------------------------- Défilement doux */
 const lenis = reduced ? null : new Lenis({ lerp: 0.13, autoRaf: false })
+let parcours = null
+const defiler = (cible, options = { duration: 1.2, easing: (t) => 1 - Math.pow(1 - t, 4) }) => lenis?.scrollTo(cible, options)
+// Une étape du parcours n'a pas de position verticale propre : c'est la section qui la donne.
+const viser = (el) => (el && parcours?.position(el)) ?? el
 const go = (hash) => {
-  const target = hash === '#accueil' ? null : $(hash)
-  if (lenis) lenis.scrollTo(target ?? 0, { duration: 1.2, easing: (t) => 1 - Math.pow(1 - t, 4) })
+  const target = hash === '#accueil' ? null : document.getElementById(hash.slice(1))
+  if (lenis) defiler(viser(target) ?? 0)
   else if (target) target.scrollIntoView()
   else window.scrollTo(0, 0)
   if (target) {
@@ -131,16 +136,18 @@ const animate = () => {
         scrollTrigger: { trigger: self.elements[0], start: 'top 86%' },
       }),
   })
-  // Le trait entre deux années se dessine quand la ligne arrive.
-  for (const trait of $$('.annees i'))
-    gsap.from(trait, { scaleX: 0, transformOrigin: '0 50%', duration: 0.8, ease: 'site', scrollTrigger: { trigger: trait, start: 'top 84%' } })
   // Les visuels s'ouvrent légèrement en entrant dans l'écran.
-  for (const el of $$('.tuile-media'))
+  for (const el of $$('.projet .media'))
     gsap.fromTo(el, { clipPath: 'inset(7% 5% round 10px)' }, { clipPath: 'inset(0% 0% round 10px)', ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'top 60%', scrub: true } })
-  // Les trois écrans n'avancent pas à la même vitesse.
-  const ecrans = { trigger: '.ex-ecrans', start: 'top bottom', end: 'bottom top', scrub: 0.4 }
-  for (const [el, d] of [['.ecran-1', 5], ['.ecran-2', 12], ['.ecran-3', 17]])
-    gsap.fromTo(el, { yPercent: d }, { yPercent: -d, ease: 'none', scrollTrigger: { ...ecrans } })
+  // Les écrans et les téléphones n'avancent pas à la même vitesse.
+  for (const [el, d] of [['.vue-herrera .ecran-dessus', 14], ['.vue-yuumiam .telephone:nth-of-type(2)', 6], ['.vue-yuumiam .telephone:nth-of-type(3)', 12], ['.vue-yuumiam .telephone:nth-of-type(4)', 18]])
+    gsap.fromTo(el, { yPercent: d }, { yPercent: -d, ease: 'none', scrollTrigger: { trigger: $(el).parentElement, start: 'top bottom', end: 'bottom top', scrub: 0.4 } })
+  // Une action descend de l'interface à la base, puis remonte.
+  gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.archi', start: 'top 72%', end: 'bottom 78%', scrub: 0.5 } })
+    .from('.niveau-ecran .choisie i', { scaleX: 0, transformOrigin: '0 50%', duration: 0.4, stagger: 0.08 })
+    .from('.trajet .aller', { scaleY: 0, transformOrigin: '50% 0', duration: 0.5, stagger: 0.8 }, 0.5)
+    .from('.entite.choisie', { opacity: 0.25, duration: 0.3 }, 1.7)
+    .from('.trajet .retour', { scaleY: 0, transformOrigin: '50% 100%', duration: 0.5, stagger: -0.6 }, 2)
   gsap.fromTo('.end-sign path', { drawSVG: '0%' }, { drawSVG: '100%', duration: 1.7, ease: 'power2.inOut', scrollTrigger: { trigger: '.end-scene', start: 'top 70%' } })
 }
 
@@ -193,11 +200,12 @@ const startPortrait = () => {
 const boot = async () => {
   await Promise.race([document.fonts.ready, wait(1500)])
   startHero()
+  parcours = initParcours({ reduced, defiler })
   animate()
   startPortrait()
   ScrollTrigger.refresh()
   const target = location.hash.length > 1 && document.getElementById(location.hash.slice(1))
-  if (target) setTimeout(() => (lenis ? lenis.scrollTo(target, { immediate: true }) : target.scrollIntoView()), 60)
+  if (target) setTimeout(() => (lenis ? defiler(viser(target), { immediate: true }) : target.scrollIntoView()), 60)
   initEtudes({ reduced, lock, unlock })
 }
 boot()

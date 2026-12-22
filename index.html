@@ -74,7 +74,10 @@
         <p class="hero-id"><strong>Développeur logiciel &amp; web</strong> Applications métier · .NET / C# · Développement web</p>
         <h1><span class="l"><span>Je développe</span></span> <span class="l"><span>des solutions</span></span> <span class="l"><span>numériques.</span></span></h1>
         <p class="hero-sub">Du logiciel métier au web.</p>
-        <p class="hero-intro">J’imagine et développe des applications professionnelles et des expériences web sur mesure. Du développement technique à l’interface utilisateur, je transforme les idées et les besoins en solutions concrètes.</p>
+        <div class="hero-intro">
+          <p>Développeur logiciel et web, je conçois et fais évoluer des applications métier en C#/.NET et Oracle, ainsi que des sites et applications web sur mesure.</p>
+          <p>De la conception technique à l’interface utilisateur, je cherche à construire des solutions fiables, performantes et adaptées à leurs utilisateurs.</p>
+        </div>
         <div class="hero-actions">
           <a class="btn btn-big" href="#realisations">Découvrir mes réalisations</a>
           <a class="btn btn-big btn-ligne" href="#contact">Me contacter</a>
@@ -107,18 +110,29 @@
           <p class="ex-nom">Développement applicatif</p>
           <h3 data-split>Concevoir des logiciels utiles et performants.</h3>
           <p class="ex-intro">Je participe à la conception et à l’évolution d’applications métier destinées à répondre aux besoins opérationnels des entreprises.</p>
-          <ul class="competences">
-            <li>C#</li><li>.NET</li><li>SQL</li><li>Oracle</li><li>Développement logiciel</li><li>Tests et optimisation</li><li>Applications métier</li>
-          </ul>
+          <dl class="metier">
+            <div><dt>Applications métier</dt><dd>Maintenir et moderniser un logiciel déjà en service.<b>C#, VB.NET, .NET</b></dd></div>
+            <div><dt>Bases de données</dt><dd>Concevoir, accélérer et automatiser les requêtes.<b>Oracle, SQL, PL/SQL</b></dd></div>
+            <div><dt>Qualité</dt><dd>Optimiser, tester et documenter.<b>LINQ, Git, Jira, Confluence</b></dd></div>
+          </dl>
         </div>
-        <!-- @tableau -->
+        <!-- @architecture -->
       </section>
 
       <section class="ex ex-web" id="web" data-bg="bordeaux">
-        <div class="ex-ecrans" aria-hidden="true">
-          <img class="ecran ecran-1" src="./img/herrera-accueil.webp" width="1600" height="811" alt="" loading="lazy" decoding="async">
-          <img class="ecran ecran-2" src="./img/yuumiam-accueil.webp" width="1600" height="1000" alt="" loading="lazy" decoding="async">
-          <img class="ecran ecran-3" src="./img/yuumiam-mobile-commande.webp" width="780" height="1688" alt="" loading="lazy" decoding="async">
+        <div class="vitrine">
+          <a class="vue-projet vue-herrera" href="#projet-herrera" data-projet="herrera" aria-haspopup="dialog" aria-label="Herrera, site vitrine : lire l’étude de cas">
+            <img class="ecran" src="./img/herrera-accueil.webp" width="1600" height="811" alt="Accueil du site Herrera" loading="lazy" decoding="async">
+            <img class="ecran ecran-dessus" src="./img/herrera-avant-apres.webp" width="1280" height="900" alt="Comparateur avant et après du site Herrera" loading="lazy" decoding="async">
+            <span><b>Herrera</b> Site vitrine</span>
+          </a>
+          <a class="vue-projet vue-yuumiam" href="#projet-yuumiam" data-projet="yuumiam" aria-haspopup="dialog" aria-label="Yuumiam Dessert, site de commande : lire l’étude de cas">
+            <img class="ecran" src="./img/yuumiam-commande.webp" width="1600" height="1000" alt="Page de commande de Yuumiam sur ordinateur" loading="lazy" decoding="async">
+            <img class="telephone" src="./img/yuumiam-mobile-accueil.webp" width="780" height="1688" alt="Accueil de Yuumiam sur téléphone" loading="lazy" decoding="async">
+            <img class="telephone" src="./img/yuumiam-mobile-commande.webp" width="780" height="1688" alt="Commande sur téléphone" loading="lazy" decoding="async">
+            <img class="telephone" src="./img/yuumiam-mobile-panier.webp" width="780" height="1688" alt="Panier sur téléphone" loading="lazy" decoding="async">
+            <span><b>Yuumiam Dessert</b> Site de commande</span>
+          </a>
         </div>
         <div class="ex-texte">
           <p class="ex-nom">Développement web</p>
@@ -137,9 +151,12 @@
         <h2 data-split>Expériences professionnelles</h2>
         <p>Six ans dans la grande distribution, la logistique et le web.</p>
       </header>
-      <ol class="postes"><!-- @experiences --></ol>
-      <h2 class="xp-formation">Formation</h2>
-      <ol class="postes"><!-- @formations --></ol>
+      <div class="xp-piste">
+        <div class="xp-scene">
+          <ol class="xp-liste"><!-- @parcours --></ol>
+          <nav class="rail" aria-label="Étapes du parcours"><!-- @rail --></nav>
+        </div>
+      </div>
     </section>
 
     <!-- 04. Réalisations -->
@@ -148,7 +165,7 @@
         <h2 data-split>Mes réalisations</h2>
         <div class="filtres" role="group" aria-label="Filtrer les projets"><!-- @filtres --></div>
       </header>
-      <ul class="tuiles"><!-- @projets --></ul>
+      <ul class="projets"><!-- @projets --></ul>
       <p class="sr" aria-live="polite" data-compte></p>
     </section>
 
@@ -156,9 +173,13 @@
     <section class="stack" id="stack" data-bg="noir">
       <header class="tete">
         <h2 data-split>Stack technique</h2>
-        <p>Chaque outil, et l’endroit où je m’en suis servi.</p>
+        <p>Ce que j’utilise le plus, et l’endroit où je m’en suis servi.</p>
       </header>
-      <div class="domaines"><!-- @stack --></div>
+      <div class="domaines"><!-- @principales --></div>
+      <div class="complements">
+        <h3>Technologies complémentaires</h3>
+        <!-- @complementaires -->
+      </div>
     </section>
 
     <!-- 06. À propos -->
@@ -182,7 +203,23 @@
   <!-- 07. Contact et signature finale -->
   <footer class="end" id="contact" data-bg="bordeaux">
     <h2 data-split>On travaille ensemble ?</h2>
-    <p class="end-intro">Une application à faire évoluer, un site à créer, un poste à pourvoir : écrivez-moi.</p>
+    <div class="portes">
+      <section class="porte">
+        <h3>Vous avez un projet ?</h3>
+        <p>Un site web ou une application sur mesure pour votre entreprise ou votre activité.</p>
+        <div>
+          <a class="btn btn-big btn-clair" href="mailto:ibrahim.chougrani1@gmail.com?subject=Un%20projet">Parler de votre projet</a>
+        </div>
+      </section>
+      <section class="porte">
+        <h3>Vous recrutez ?</h3>
+        <p>Développeur C#/.NET, Oracle et web, disponible en CDI ou en mission.</p>
+        <div>
+          <a class="btn btn-big btn-clair" href="./CV-Ibrahim-Chougrani.pdf" download>Télécharger mon CV</a>
+          <a class="btn btn-big btn-ligne" href="https://www.linkedin.com/in/ibrahim-chougrani" target="_blank" rel="noopener">Voir mon LinkedIn</a>
+        </div>
+      </section>
+    </div>
     <div class="end-scene">
       <div class="end-sign" data-signature="Signature d’Ibrahim Chougrani"></div>
       <!-- Séquence de l’avatar : l’écran apparaît par-dessus (src/js/hero.js, initPortrait). À conserver telle quelle. -->
@@ -191,13 +228,11 @@
         <canvas aria-hidden="true"></canvas>
       </div>
       <div class="end-ecrire">
-        <a class="btn btn-big btn-clair" href="mailto:ibrahim.chougrani1@gmail.com">M’écrire</a>
         <button class="copy" type="button" data-copy="ibrahim.chougrani1@gmail.com"><span>ibrahim.chougrani1@gmail.com</span><b aria-live="polite">Copier</b></button>
       </div>
       <ul class="end-links">
         <li><a href="https://www.linkedin.com/in/ibrahim-chougrani" target="_blank" rel="noopener">LinkedIn</a></li>
         <li><a href="https://github.com/ibrahim-bot" target="_blank" rel="noopener">GitHub</a></li>
-        <li><a href="./CV-Ibrahim-Chougrani.pdf" download>Télécharger mon CV</a></li>
       </ul>
     </div>
     <div class="end-legal">

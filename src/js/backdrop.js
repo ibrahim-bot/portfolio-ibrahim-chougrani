@@ -98,9 +98,15 @@ export const initBackdrop = (canvas, { reduced }) => {
   const bg = new Float32Array(15)
   const line = new Float32Array(20)
 
+  const scene = document.querySelector('.xp-scene')
   return (time) => {
     if (document.hidden) return
     const vh = canvas.height / dpr
+    // La scène des expériences couvre tout l'écran : rien à dessiner derrière elle.
+    if (scene.parentElement.style.height) {
+      const r = scene.getBoundingClientRect()
+      if (r.top <= 0 && r.bottom >= vh) return
+    }
     let n = 0
     for (const it of items) {
       const r = it.el.getBoundingClientRect()

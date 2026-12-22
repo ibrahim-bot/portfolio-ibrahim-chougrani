@@ -4,18 +4,17 @@ import gsap from 'gsap'
 const $$ = (s, el = document) => [...el.querySelectorAll(s)]
 
 export const initFiltres = ({ reduced, onChange }) => {
-  const grille = document.querySelector('.tuiles')
-  const tuiles = $$('.tuile', grille)
+  const grille = document.querySelector('.projets')
+  const tuiles = $$('.projet', grille)
   const boutons = $$('[data-filtre]')
   const compte = document.querySelector('[data-compte]')
 
   const appliquer = (filtre) => {
     const gardees = tuiles.filter((t) => filtre === 'tous' || t.dataset.categories.split(' ').includes(filtre))
     for (const t of tuiles) t.hidden = !gardees.includes(t)
-    grille.classList.toggle('filtre', filtre !== 'tous')
-    // Nombre impair : la première tuile prend toute la largeur, pour ne pas laisser de trou.
-    const grandes = gardees.filter((t) => !t.classList.contains('tuile-ligne'))
-    for (const t of tuiles) t.classList.toggle('seule', t === grandes[0] && grandes.length % 2 === 1)
+    // Un seul projet moyen à l'écran : il prend toute la largeur, pour ne pas laisser de trou.
+    const moyens = gardees.filter((t) => t.classList.contains('moyen'))
+    for (const t of tuiles) t.classList.toggle('seul', moyens.length === 1 && t === moyens[0])
     compte.textContent = `${gardees.length} projets affichés`
     onChange()
     return gardees
@@ -84,7 +83,7 @@ export const initEtudes = ({ reduced, lock, unlock }) => {
     if (parHistorique) return history.back()
     // Arrivée par un lien direct : on repart de la tuile du projet.
     history.replaceState(null, '', location.pathname + location.search)
-    document.querySelector(`[data-projet="${etudes[actuelle].dataset.etude}"]`).scrollIntoView({ block: 'center' })
+    document.querySelector(`.projet [data-projet="${etudes[actuelle].dataset.etude}"]`).scrollIntoView({ block: 'center' })
     cacher()
   }
 

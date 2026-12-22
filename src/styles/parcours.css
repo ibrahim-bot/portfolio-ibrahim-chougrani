@@ -1,0 +1,172 @@
+/* ---------------------------------------------------------- 03. Expériences
+   Un seul système pour toutes les étapes (.px), une palette par univers (.px-…). */
+.xp { padding: var(--section) var(--pad); }
+.xp-liste { display: grid; gap: 1rem; }
+
+.px {
+  --clair: var(--craie); --plein: var(--rouge); --trait: rgb(236 230 221 / 0.5); --fin: rgb(236 230 221 / 0.16);
+  position: relative; overflow: clip; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 4.5vw, 5rem); align-items: center;
+  padding: clamp(1.5rem, 3.4vw, 3.6rem); border-radius: 0.75rem; background: var(--fond); color: var(--encre);
+}
+.px-socara { --fond: linear-gradient(120deg, #451121, #2c0a14 70%); --doux: #cdb0b1; --ligne: rgb(236 214 208 / 0.22); --corps: #ecdcd4; }
+.px-mecalux { --fond: linear-gradient(120deg, #2a2627, #1a1718 75%); --corps: #d9d1c8; }
+.px-freelance { --fond: #ece6dd; --encre: #1a1314; --doux: #63554f; --ligne: rgb(26 19 20 / 0.2); --accent: #8c1f35; --corps: #3a2d2c; --clair: #fffaf3; --trait: #1a1314; --fin: rgb(26 19 20 / 0.18); }
+.px-esatisfaction { --fond: linear-gradient(120deg, #3a1a20, #211013 75%); --doux: #cbb3af; --corps: #e6d8d0; }
+.px-42 { --fond: #0a0809; --corps: #d6cec5; }
+.px-epitech { --fond: linear-gradient(120deg, #7a1b31, #5a1224 75%); --doux: #ecc7c8; --accent: #ffc2c9; --ligne: rgb(255 226 222 / 0.28); --corps: #f7e6e0; --trait: #ffe9e3; --fin: rgb(255 226 222 / 0.13); }
+
+/* Texte : même ordre et mêmes tailles partout */
+.annees { display: inline-flex; align-items: center; gap: 0.35em; font: 400 1.75em/1 var(--serif); letter-spacing: -0.02em; }
+.annees i { width: 0.7em; border-top: 2px solid var(--accent); }
+.px-date { display: flex; align-items: baseline; gap: 0.9em; }
+.px-nature { font-weight: 600; color: var(--accent); }
+.px h3 { margin-top: 0.12em; font: 400 clamp(2.6rem, 5.2vw, 5.8rem)/1 var(--serif); letter-spacing: -0.035em; text-wrap: balance; }
+.px-poste { margin-top: 0.7em; }
+.px-poste strong { display: block; font-size: 1.12em; }
+.px-poste span { color: var(--doux); }
+.px-intro { margin-top: 1em; max-width: 32em; font-size: 1.2em; line-height: 1.42; }
+.px-details { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 1.2em 2.4em; margin-top: 1.5em; padding-top: 1.3em; border-top: 1px solid var(--ligne); line-height: 1.45; }
+.px-details h4 { margin: 0 0 0.35em; font-size: 1em; font-weight: 600; color: var(--accent); }
+.px-details > div > div + div { margin-top: 1.1em; }
+.px-details p, .px-details li { color: var(--corps); }
+.missions li { position: relative; padding: 0.22em 0 0.22em 1.5em; color: var(--corps, #d6cec5); }
+.missions li::before { content: ''; position: absolute; left: 0; top: 0.95em; width: 0.8em; border-top: 1px solid var(--accent); }
+.px-details .px-liens { display: flex; flex-wrap: wrap; gap: 0.2em 1.6em; margin-top: 0.8em; font-weight: 600; color: var(--encre); }
+.px-liens a { padding: 0.35em 0; background: linear-gradient(currentColor, currentColor) 0 88% / 100% 1.5px no-repeat; transition: background-size 0.5s var(--ease); }
+.px-liens a:hover { background-size: 0 1.5px; }
+
+.px-visuel { display: grid; gap: clamp(0.75rem, 2svh, 1.5rem); min-height: 0; }
+.px-fait { font-weight: 550; }
+.px-fait b { display: block; font: 400 clamp(4.2rem, 9.6vw, 10.5rem)/0.86 var(--serif); letter-spacing: -0.05em; white-space: nowrap; }
+.px-fait span { display: block; margin-top: 0.7em; max-width: 24em; }
+.univers { width: 100%; height: auto; overflow: visible; }
+.px-voile { display: none; }
+.rail { display: none; }
+
+/* ------------------------------------------- Grand écran : la traversée */
+.xp.cine { padding-bottom: 0; }
+.cine .tete { margin-bottom: clamp(2rem, 4vw, 4rem); }
+.cine .xp-piste { margin-inline: calc(var(--pad) * -1); }
+.cine .xp-scene { position: sticky; top: 0; height: 100svh; display: grid; grid-template-rows: minmax(0, 1fr) auto; overflow: clip; background: var(--noir); }
+.cine .xp-liste { position: relative; display: block; }
+.cine .px {
+  position: absolute; inset: 0; border-radius: 0; padding: clamp(3.6rem, 8svh, 5.5rem) var(--pad) clamp(1rem, 3svh, 2.2rem);
+  font-size: clamp(0.84rem, 1.95svh, 1.0625rem); will-change: transform;
+}
+/* Le nom en haut, le détail en bas : les repères ne bougent pas d'une étape à l'autre. */
+.cine .px-texte { display: flex; flex-direction: column; height: 100%; }
+.cine .px-details { margin-top: auto; min-height: 15em; align-content: start; }
+.cine .px h3 { font-size: min(6vw, 11.5svh, 7rem); }
+.cine .px-texte > *, .cine .px-fait, .cine .px-dessin { will-change: transform; }
+.cine .px-visuel { height: 100%; grid-template-rows: auto minmax(0, 1fr); }
+.cine .px-fait { display: flex; align-items: end; gap: 1.4em; }
+.cine .px-fait b { font-size: min(9vw, 17svh, 10rem); }
+.cine .px-fait span { max-width: 15em; margin: 0 0 0.35em; }
+.cine .px-dessin { min-height: 0; }
+.cine .univers { height: 100%; }
+.cine .px-voile { display: block; position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+
+/* Où l'on en est : toujours visible, et chaque étape est accessible d'un clic */
+.cine .rail { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0 0.5rem; padding: 0 var(--pad); background: var(--noir); }
+.rail a { position: relative; display: block; padding: 0.7rem 0 0.75rem; font-size: 0.9rem; line-height: 1.25; color: var(--doux); transition: color 0.4s; }
+.rail a::before, .rail i { content: ''; position: absolute; inset: 0 0 auto; height: 2px; background: var(--ligne); }
+.rail i { background: var(--accent); transform-origin: 0 50%; }
+.rail b { display: block; font-weight: 600; }
+.rail a:hover, .rail a[aria-current] { color: var(--encre); }
+.rail a:focus-visible { outline-offset: -2px; }
+
+/* ----------------------------------------------------------- Les univers */
+.univers text { fill: var(--encre); font: 600 15px var(--sans); }
+.univers :is(.lien, .flux, .pouls, .sol, .montant, .lisse, .rail-mat, .crayon, .etape-fond, .etape-trait, .fil, .boucle, .texte, .texte-haut, .invite, .axe, .quadrille, .contour, .renvoi) { fill: none; stroke: var(--trait); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+.univers-socara .lien { stroke: rgb(236 214 208 / 0.2); stroke-width: 1; }
+.univers-socara .magasin { fill: #dccdc4; }
+.univers-socara .coeur { fill: var(--craie); }
+.univers-socara .centre text { fill: var(--bordeaux); font-size: 17px; }
+.univers-socara .corps { fill: #5a172b; stroke: rgb(236 214 208 / 0.45); stroke-width: 1.5; }
+.univers-socara .cercle { fill: none; stroke: rgb(236 214 208 / 0.3); }
+.univers-socara .flux { stroke: rgb(223 112 131 / 0.6); }
+.univers-socara :is(.paquet, .requete) { fill: var(--rouge-clair); }
+/* Un signal continue de circuler, seulement pendant que l'on regarde Socara. */
+.univers-socara .pouls { stroke: var(--rouge-clair); stroke-dasharray: 0.2 1; stroke-dashoffset: 0.2; opacity: 0; }
+.actif .univers-socara .pouls { opacity: 1; animation: envoi 3.6s calc(var(--i) * 0.5s) var(--ease) infinite; }
+
+.univers-mecalux .sol { stroke: rgb(236 230 221 / 0.09); stroke-width: 1; }
+.univers-mecalux .montant { stroke: #cbbfb5; stroke-width: 3.5; }
+.univers-mecalux .lisse { stroke: var(--rouge-clair); stroke-width: 3; }
+.univers-mecalux .rail-mat { stroke: #82787a; stroke-width: 3; }
+.univers-mecalux .nacelle path { fill: var(--rouge); }
+.univers-mecalux .dessus { fill: #8f8482; }
+.univers-mecalux .avant { fill: #655b5b; }
+.univers-mecalux .cote { fill: #463f40; }
+.univers-mecalux .vive .dessus { fill: #f0909f; }
+.univers-mecalux .vive .avant { fill: #c04058; }
+.univers-mecalux .vive .cote { fill: #7d2438; }
+
+.univers-freelance .crayon { stroke: #5c4a48; stroke-width: 2; }
+.univers-freelance .croquis { opacity: 0; }
+.univers-freelance .fenetre { fill: #fffaf3; stroke: #1a1314; stroke-width: 1.5; }
+.univers-freelance .barre-nav { fill: #1a1314; }
+.univers-freelance .puce { fill: #7d6e6b; }
+.univers-freelance .adresse { fill: #372b2c; }
+.univers-freelance .charge { fill: #a3283f; }
+.univers-freelance .fond-haut { fill: #2c0a14; }
+.univers-freelance .clair { fill: #ece6dd; }
+.univers-freelance .voile { fill: #a88a8a; }
+.univers-freelance .bouton { fill: #c04058; }
+.univers-freelance .arche { fill: #df7083; }
+.univers-freelance .soleil { fill: #ece6dd; }
+.univers-freelance .carte { fill: #dccfc4; }
+.univers-freelance .ligne-titre { fill: #1a1314; }
+.univers-freelance .ligne-texte { fill: #a5978f; }
+.univers-freelance .coque { fill: #1a1314; }
+.univers-freelance .ecran { fill: #fffaf3; }
+.univers .etape-fond { stroke: var(--fin); stroke-width: 2; }
+.univers .etape-trait { stroke: var(--accent); stroke-width: 3; }
+.univers-freelance .curseur { fill: #1a1314; stroke: #fffaf3; stroke-width: 1.5; }
+
+.univers-esatisfaction .papier { fill: #ece6dd; }
+.univers-esatisfaction .vive .papier { fill: #df7083; }
+.univers-esatisfaction .script .papier { fill: #140c0e; stroke: rgb(236 230 221 / 0.3); }
+.univers-esatisfaction .texte { stroke: #9d8f88; stroke-width: 3; }
+.univers-esatisfaction .texte-haut { stroke: #2c0a14; stroke-width: 5; }
+.univers-esatisfaction .vive .texte { stroke: #6b1a2d; }
+.univers-esatisfaction .script .texte { stroke: #cbb3af; }
+.univers-esatisfaction .script.vive .texte { stroke: var(--rouge-clair); }
+.univers-esatisfaction .invite { stroke: var(--rouge-clair); stroke-width: 2.5; }
+.univers-esatisfaction .fil { stroke: rgb(236 230 221 / 0.45); }
+.univers-esatisfaction .boucle { stroke: var(--rouge-clair); stroke-width: 2; }
+
+.univers-42 .ciel { fill: #150d0f; }
+.univers-42 .terre { fill: #2a1218; }
+.univers-42 .colonne { fill: #e2798b; }
+.univers-42 .mur { fill: #3b3234; }
+.univers-42 .champ { fill: rgb(223 112 131 / 0.4); }
+.univers-42 .joueur { fill: var(--craie); }
+
+.univers-epitech .quadrille { stroke: var(--fin); stroke-width: 1; }
+.univers-epitech .axe { stroke: rgb(255 226 222 / 0.34); stroke-width: 1; }
+.univers-epitech .contour { stroke-width: 2.5; }
+.univers-epitech .touche { fill: rgb(255 233 227 / 0.2); stroke: rgb(255 233 227 / 0.6); }
+.univers-epitech .temoin { fill: #ffe9e3; }
+.univers-epitech .ecran-plein { fill: #ffe9e3; }
+.univers-epitech .frappe { fill: #5a1224; font: 700 20px var(--mono); }
+.univers-epitech .renvoi { stroke: #ffc2c9; }
+.univers-epitech .note text { font-size: 17px; }
+
+/* ----------------------------------------------------------- Petits écrans */
+@media (max-width: 899px) {
+  .xp { padding-inline: calc(var(--pad) * 0.5); }
+  .xp .tete { padding-inline: calc(var(--pad) * 0.5); }
+  .px { grid-template-columns: minmax(0, 1fr); padding: 1.75rem var(--pad) 2rem; }
+  .px h3 { font-size: clamp(2.5rem, 11.5vw, 5rem); }
+  .px-fait { display: grid; gap: 0.5rem; }
+  .px-fait b { font-size: clamp(4.5rem, 23vw, 9rem); }
+  .px-fait span { margin-top: 0; }
+}
+@media (max-width: 599px) {
+  .px-details { grid-template-columns: minmax(0, 1fr); }
+  /* Les dessins sont réduits de moitié : on grossit leurs mots. */
+  .univers text, .univers-socara .centre text, .univers-epitech .note text { font-size: 24px; }
+  .univers-epitech .frappe { font-size: 26px; }
+}
