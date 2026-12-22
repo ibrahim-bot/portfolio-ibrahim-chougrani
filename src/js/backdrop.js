@@ -1,12 +1,12 @@
-// Fond fixe de toute la page : couleurs des sections, bords incurvés
-// et lignes de niveau qui ondulent lentement.
+// Fond fixe de toute la page : couleurs des sections, bords à peine
+// incurvés et lignes de niveau très discrètes.
 const VERT = `#version 300 es
 in vec2 p; void main() { gl_Position = vec4(p, 0.0, 1.0); }`
 
 const FRAG = `#version 300 es
 precision highp float;
 uniform vec2 uRes; uniform float uDpr, uTime, uScroll; uniform int uCount;
-uniform float uTop[5]; uniform vec3 uBg[5]; uniform vec4 uLine[5]; uniform float uBlob[5];
+uniform float uTop[5]; uniform vec3 uBg[5]; uniform vec4 uLine[5];
 out vec4 o;
 float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float noise(vec2 p) {
@@ -24,28 +24,25 @@ void main() {
   float w = fwidth(v);
   float d = abs(fract(v) - 0.5);
   float line = 1.0 - smoothstep(0.0, 1.0, (0.5 - d) / max(w, 1e-4) - 0.15);
-  float blob = smoothstep(0.557, 0.563, h) - smoothstep(0.717, 0.723, h);
 
-  vec3 col = uBg[0]; vec4 ln = uLine[0]; float bl = uBlob[0];
+  vec3 col = uBg[0]; vec4 ln = uLine[0];
   float x = px.x / view.x - 0.5;
   for (int i = 1; i < uCount; i++) {
     float lift = clamp(uTop[i] / view.y, 0.0, 1.0);
-    float edge = uTop[i] + lift * view.y * 0.14 * (4.0 * x * x) + lift * (1.0 - lift) * 30.0 * sin(x * 9.0 + uTime * 0.7);
+    float edge = uTop[i] + lift * view.y * 0.06 * (4.0 * x * x) + lift * (1.0 - lift) * 10.0 * sin(x * 9.0 + uTime * 0.7);
     float m = smoothstep(edge - 0.75, edge + 0.75, px.y);
-    col = mix(col, uBg[i], m); ln = mix(ln, uLine[i], m); bl = mix(bl, uBlob[i], m);
+    col = mix(col, uBg[i], m); ln = mix(ln, uLine[i], m);
   }
-  col = mix(col, ln.rgb, blob * bl);
   col = mix(col, ln.rgb, line * ln.a);
   o = vec4(col, 1.0);
 }`
 
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
 const THEMES = {
-  craie: { bg: '#f6f0ee', line: '#8a4a5c', a: 0.2 },
-  cendre: { bg: '#cdbab9', line: '#6d2340', a: 0.26 },
-  bordeaux: { bg: '#34091a', line: '#ff2e7e', a: 0.2 },
-  noir: { bg: '#130409', line: '#ff2e7e', a: 0.1 },
-  rose: { bg: '#ff2e7e', line: '#34091a', a: 0.16 },
+  noir: { bg: '#0b0a0a', line: '#ece6dd', a: 0.045 },
+  anthracite: { bg: '#161415', line: '#161415', a: 0 },
+  bordeaux: { bg: '#2c0a14', line: '#df7083', a: 0.1 },
+  craie: { bg: '#ece6dd', line: '#ece6dd', a: 0 },
 }
 
 export const initBackdrop = (canvas, { reduced }) => {
@@ -73,12 +70,12 @@ export const initBackdrop = (canvas, { reduced }) => {
   const p = gl.getAttribLocation(prog, 'p')
   gl.enableVertexAttribArray(p)
   gl.vertexAttribPointer(p, 2, gl.FLOAT, false, 0, 0)
-  const names = ['uRes', 'uDpr', 'uTime', 'uScroll', 'uCount', 'uTop', 'uBg', 'uLine', 'uBlob']
+  const names = ['uRes', 'uDpr', 'uTime', 'uScroll', 'uCount', 'uTop', 'uBg', 'uLine']
   const loc = Object.fromEntries(names.map((n) => [n, gl.getUniformLocation(prog, n)]))
 
   const items = [...document.querySelectorAll('[data-bg]')].map((el) => {
     const t = THEMES[el.dataset.bg]
-    return { el, bg: rgb(t.bg), line: [...rgb(t.line), t.a], blob: 'blobs' in el.dataset ? 0.07 : 0 }
+    return { el, bg: rgb(t.bg), line: [...rgb(t.line), t.a] }
   })
 
   let dpr = 1
@@ -100,7 +97,6 @@ export const initBackdrop = (canvas, { reduced }) => {
   const top = new Float32Array(5)
   const bg = new Float32Array(15)
   const line = new Float32Array(20)
-  const blob = new Float32Array(5)
 
   return (time) => {
     if (document.hidden) return
@@ -112,7 +108,6 @@ export const initBackdrop = (canvas, { reduced }) => {
       top[n] = r.top
       bg.set(it.bg, n * 3)
       line.set(it.line, n * 4)
-      blob[n] = it.blob
       n++
     }
     if (!n) return
@@ -124,7 +119,6 @@ export const initBackdrop = (canvas, { reduced }) => {
     gl.uniform1fv(loc.uTop, top)
     gl.uniform3fv(loc.uBg, bg)
     gl.uniform4fv(loc.uLine, line)
-    gl.uniform1fv(loc.uBlob, blob)
     gl.drawArrays(gl.TRIANGLES, 0, 3)
   }
 }

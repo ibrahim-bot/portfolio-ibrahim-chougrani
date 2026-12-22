@@ -1,6 +1,6 @@
 // L'ordinateur, entièrement construit en géométrie (aucun modèle 3D téléchargé).
-// Il existe en deux versions superposées : "front" (clair, écran = le site)
-// et "back" (bordeaux laqué, écran = le code).
+// Il existe en deux versions superposées : "front" (clair, écran = un site livré)
+// et "back" (bordeaux laqué, écran = du C#).
 import * as THREE from 'three'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import { SIGNATURE_PATH, SIGNATURE_VIEWBOX } from './signature.js'
@@ -104,59 +104,26 @@ const badgeTexture = (color) => {
   return t
 }
 
-// Motif organique rose peint sur la coque bordeaux.
-const addLiquidPaint = (material) => {
-  material.onBeforeCompile = (shader) => {
-    shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', '#include <common>\nvarying vec3 vObj;')
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvObj = position;')
-    shader.fragmentShader = shader.fragmentShader
-      .replace(
-        '#include <common>',
-        /* glsl */ `#include <common>
-        varying vec3 vObj;
-        float h31(vec3 p){ p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
-        float n3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f*f*(3.0-2.0*f);
-          return mix(mix(mix(h31(i),h31(i+vec3(1,0,0)),f.x),mix(h31(i+vec3(0,1,0)),h31(i+vec3(1,1,0)),f.x),f.y),
-                     mix(mix(h31(i+vec3(0,0,1)),h31(i+vec3(1,0,1)),f.x),mix(h31(i+vec3(0,1,1)),h31(i+vec3(1,1,1)),f.x),f.y),f.z); }`
-      )
-      .replace(
-        '#include <color_fragment>',
-        /* glsl */ `#include <color_fragment>
-        {
-          vec3 q = vObj * 1.55 + vec3(3.1, 1.7, 0.4);
-          q += 0.55 * vec3(n3(q * 1.1), n3(q * 1.1 + 7.0), n3(q * 1.1 + 13.0));
-          float f = n3(q * 1.25);
-          float band = abs(fract(f * 5.0) - 0.5);
-          float w = fwidth(f * 5.0) * 1.2;
-          float paint = 1.0 - smoothstep(0.17 - w, 0.17 + w, band);
-          diffuseColor.rgb = mix(diffuseColor.rgb, vec3(1.0, 0.027, 0.208), paint);
-        }`
-      )
-  }
-  return material
-}
-
 const skins = {
   front: () => ({
-    shell: new THREE.MeshPhysicalMaterial({ color: '#e6d3cd', roughness: 0.5, clearcoat: 0.25, clearcoatRoughness: 0.5 }),
-    recess: new THREE.MeshStandardMaterial({ color: '#c9b4af', roughness: 0.7 }),
-    dark: new THREE.MeshStandardMaterial({ color: '#4c2a35', roughness: 0.6 }),
-    board: new THREE.MeshPhysicalMaterial({ color: '#dac5bf', roughness: 0.55, clearcoat: 0.2, clearcoatRoughness: 0.5 }),
-    key: new THREE.MeshPhysicalMaterial({ color: '#f3e6e2', roughness: 0.45, clearcoat: 0.3 }),
-    accent: new THREE.MeshPhysicalMaterial({ color: '#ff2e7e', roughness: 0.4, clearcoat: 0.4 }),
-    led: new THREE.MeshBasicMaterial({ color: '#ff2e7e' }),
-    badge: '#3c1020',
+    shell: new THREE.MeshPhysicalMaterial({ color: '#d8cfc4', roughness: 0.55, clearcoat: 0.2, clearcoatRoughness: 0.5 }),
+    recess: new THREE.MeshStandardMaterial({ color: '#a79d93', roughness: 0.7 }),
+    dark: new THREE.MeshStandardMaterial({ color: '#2b2626', roughness: 0.6 }),
+    board: new THREE.MeshPhysicalMaterial({ color: '#c5bbb0', roughness: 0.55, clearcoat: 0.2, clearcoatRoughness: 0.5 }),
+    key: new THREE.MeshPhysicalMaterial({ color: '#e9e2d8', roughness: 0.5, clearcoat: 0.25 }),
+    accent: new THREE.MeshPhysicalMaterial({ color: '#8c1f35', roughness: 0.4, clearcoat: 0.4 }),
+    led: new THREE.MeshBasicMaterial({ color: '#c23a54' }),
+    badge: '#3a2226',
   }),
   back: () => ({
-    shell: addLiquidPaint(new THREE.MeshPhysicalMaterial({ color: '#45031a', roughness: 0.46, clearcoat: 0.45, clearcoatRoughness: 0.12, envMapIntensity: 0.4, specularIntensity: 0.35 })),
-    recess: new THREE.MeshPhysicalMaterial({ color: '#14040a', roughness: 0.35, clearcoat: 0.6 }),
-    dark: new THREE.MeshStandardMaterial({ color: '#0d0206', roughness: 0.5 }),
-    board: new THREE.MeshPhysicalMaterial({ color: '#2f0414', roughness: 0.4, clearcoat: 0.45, clearcoatRoughness: 0.14, envMapIntensity: 0.45, specularIntensity: 0.4 }),
-    key: new THREE.MeshPhysicalMaterial({ color: '#560a28', roughness: 0.5, clearcoat: 0.25, envMapIntensity: 0.4, specularIntensity: 0.4 }),
-    accent: new THREE.MeshPhysicalMaterial({ color: '#ff2e7e', emissive: '#ff2e7e', emissiveIntensity: 0.7, roughness: 0.4 }),
-    led: new THREE.MeshBasicMaterial({ color: '#ffd1e2' }),
-    badge: '#ffd1e2',
+    shell: new THREE.MeshPhysicalMaterial({ color: '#3a0815', roughness: 0.4, clearcoat: 0.55, clearcoatRoughness: 0.16, envMapIntensity: 0.7, specularIntensity: 0.4 }),
+    recess: new THREE.MeshPhysicalMaterial({ color: '#0f0607', roughness: 0.35, clearcoat: 0.6 }),
+    dark: new THREE.MeshStandardMaterial({ color: '#0b0506', roughness: 0.5 }),
+    board: new THREE.MeshPhysicalMaterial({ color: '#280610', roughness: 0.4, clearcoat: 0.45, clearcoatRoughness: 0.16, envMapIntensity: 0.6, specularIntensity: 0.4 }),
+    key: new THREE.MeshPhysicalMaterial({ color: '#4a0f1e', roughness: 0.5, clearcoat: 0.25, envMapIntensity: 0.5, specularIntensity: 0.4 }),
+    accent: new THREE.MeshPhysicalMaterial({ color: '#d8cfc4', roughness: 0.4 }),
+    led: new THREE.MeshBasicMaterial({ color: '#f0b8c0' }),
+    badge: '#d9a7ae',
   }),
 }
 
@@ -303,8 +270,8 @@ const shadowPlane = (color, opacity) => {
 export const createComputer = (siteTexture, codeTexture) => {
   const front = build('front', siteTexture)
   const back = build('back', codeTexture)
-  front.add(shadowPlane('#5a1830', 0.5))
-  back.add(shadowPlane('#ff2e7e', 0.42))
+  front.add(shadowPlane('#000000', 0.7))
+  back.add(shadowPlane('#5a1526', 0.55))
   const group = new THREE.Group()
   group.add(front, back)
   return {

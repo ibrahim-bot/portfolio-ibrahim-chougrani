@@ -1,0 +1,87 @@
+// Expériences et formations, de la plus récente à la plus ancienne (source : CV).
+export const EXPERIENCES = [
+  {
+    entreprise: 'Socara, E.Leclerc',
+    poste: 'Analyste développeur',
+    debut: '2024',
+    fin: '2026',
+    periode: 'D’août 2024 à juillet 2026',
+    lieu: 'Villette-d’Anthon, CDI',
+    phare: true,
+    contexte: 'Grande distribution. La centrale et les magasins s’appuient sur la même solution métier. Mon rôle : la maintenir, la moderniser et accélérer ses échanges avec la base de données.',
+    missions: [
+      'Développement et maintenance d’une solution métier en VB.NET et C#',
+      'Conception et optimisation de bases Oracle en SQL et PL/SQL',
+      'Automatisation de requêtes',
+      'Réalisation de logiciels adaptés aux équipes de la centrale et des magasins',
+    ],
+    environnement: ['VB.NET', 'C#', 'SQL', 'PL/SQL', 'Oracle', 'Visual Studio'],
+  },
+  {
+    entreprise: 'Mecalux',
+    poste: 'Développeur IT',
+    debut: '2022',
+    fin: '2024',
+    periode: 'De novembre 2022 à août 2024',
+    lieu: 'Lyon, CDI',
+    contexte: 'Logiciels pour la logistique.',
+    missions: [
+      'Conception, développement et amélioration continue de solutions logicielles',
+      'Optimisation des performances applicatives',
+      'Documentation technique, tests et validation',
+    ],
+    environnement: ['C#', '.NET', 'LINQ', 'Boo', 'XML', 'Git', 'Jira', 'Confluence', 'Hyper-V'],
+  },
+  {
+    entreprise: 'Freelance',
+    poste: 'Développeur web',
+    debut: '2020',
+    fin: '2022',
+    periode: 'De septembre 2020 à novembre 2022',
+    lieu: 'Lyon',
+    contexte: 'En direct avec les clients, du premier échange à la livraison.',
+    missions: [
+      'Analyse des besoins et cadrage',
+      'Création de sites et d’applications web',
+      'Gestion de projet de bout en bout',
+    ],
+    environnement: ['HTML', 'CSS', 'JavaScript', 'React', 'WordPress'],
+  },
+  {
+    entreprise: 'E-satisfaction',
+    poste: 'Développeur systèmes, stage',
+    debut: '2018',
+    periode: 'De juillet à décembre 2018',
+    lieu: 'Limonest',
+    contexte: 'Outils internes.',
+    missions: [
+      'Conception d’un wiki en ligne pour l’entreprise',
+      'Scripts pour automatiser les tâches répétitives',
+      'Gestion d’une base de données partenaires et SAV',
+    ],
+    environnement: ['PHP', 'Python'],
+  },
+]
+
+export const FORMATIONS = [
+  {
+    entreprise: '42 Lyon',
+    poste: 'Concepteur développeur de solutions informatiques',
+    debut: '2019',
+    fin: '2022',
+    periode: 'De septembre 2019 à septembre 2022',
+    lieu: 'Charbonnières-les-Bains',
+    contexte: 'Une école sans cours magistral, où l’on apprend entre étudiants : algorithmique, structures de données, réseaux, systèmes, sécurité, développement web et mobile.',
+    environnement: ['C', 'C++', 'Java', 'Kotlin', 'Git'],
+  },
+  {
+    entreprise: 'Epitech',
+    poste: 'École d’informatique',
+    debut: '2017',
+    fin: '2019',
+    periode: 'De septembre 2017 à juillet 2019',
+    lieu: 'Lyon',
+    contexte: 'Mes premiers projets : Linux, cybersécurité, innovation et entrepreneuriat.',
+    environnement: ['C', 'Python', 'JavaScript', 'Assembleur'],
+  },
+]

@@ -3,14 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Ibrahim Chougrani, création de sites web à Lyon</title>
-  <meta name="description" content="Ibrahim Chougrani, développeur à Lyon. Je crée des sites vitrines, des boutiques en ligne et des applications pour les entreprises et les particuliers.">
-  <meta name="theme-color" content="#f6f0ee">
+  <title>Ibrahim Chougrani, développeur logiciel et web à Lyon</title>
+  <meta name="description" content="Développeur logiciel et web à Lyon. Applications métier en C# / .NET, SQL et Oracle, sites internet et applications web sur mesure. Disponible en freelance et en CDI.">
+  <meta name="theme-color" content="#0b0a0a">
+  <meta name="color-scheme" content="dark">
   <link rel="canonical" href="https://chougrani-ibrahim.netlify.app/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
-  <meta property="og:title" content="Ibrahim Chougrani, création de sites web à Lyon">
-  <meta property="og:description" content="Sites vitrines, boutiques en ligne et applications pour les entreprises et les particuliers.">
+  <meta property="og:title" content="Ibrahim Chougrani, développeur logiciel & web">
+  <meta property="og:description" content="Je conçois et développe des solutions numériques, des applications métier aux expériences web sur mesure.">
   <meta property="og:url" content="https://chougrani-ibrahim.netlify.app/">
   <meta property="og:image" content="https://chougrani-ibrahim.netlify.app/img/partage.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -26,22 +27,24 @@
     })(document.documentElement)
   </script>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Person","name":"Ibrahim Chougrani","jobTitle":"Développeur web","address":{"@type":"PostalAddress","addressLocality":"Lyon","addressCountry":"FR"},"url":"https://chougrani-ibrahim.netlify.app/","sameAs":["https://www.linkedin.com/in/ibrahim-chougrani","https://github.com/ibrahim-bot"]}
+  {"@context":"https://schema.org","@type":"Person","name":"Ibrahim Chougrani","jobTitle":"Développeur logiciel et web","description":"Je conçois et développe des solutions numériques, des applications métier aux expériences web sur mesure.","address":{"@type":"PostalAddress","addressLocality":"Lyon","addressCountry":"FR"},"url":"https://chougrani-ibrahim.netlify.app/","knowsAbout":["C#",".NET","VB.NET","SQL","PL/SQL","Oracle","JavaScript","React","HTML","CSS"],"alumniOf":[{"@type":"EducationalOrganization","name":"42 Lyon"},{"@type":"EducationalOrganization","name":"Epitech"}],"sameAs":["https://www.linkedin.com/in/ibrahim-chougrani","https://github.com/ibrahim-bot"]}
   </script>
 </head>
 <body>
   <a class="skip" href="#contenu">Aller au contenu</a>
   <canvas class="backdrop" aria-hidden="true"></canvas>
 
-  <div class="loader" aria-hidden="true"><div class="loader-sign" data-signature></div></div>
-
-  <header class="nav" data-nav>
-    <a class="nav-name" href="#accueil" aria-label="Ibrahim Chougrani, retour en haut">
-      <span class="serif">Ibrahim</span><span class="wide">Chougrani</span>
-    </a>
-    <a class="nav-mark" href="#accueil" tabindex="-1" aria-hidden="true" data-signature></a>
+  <header class="nav">
+    <a class="nav-name" href="#accueil" aria-label="Ibrahim Chougrani, retour en haut">Ibrahim Chougrani</a>
+    <nav class="nav-links" aria-label="Navigation principale">
+      <a href="#expertises">Expertises</a>
+      <a href="#experiences">Expériences</a>
+      <a href="#realisations">Réalisations</a>
+      <a href="#stack">Stack</a>
+      <a href="#a-propos">À propos</a>
+    </nav>
     <div class="nav-actions">
-      <a class="btn" href="#contact"><span class="roll" data-t="Un projet ?">Un projet ?</span></a>
+      <a class="btn" href="#contact">Me contacter</a>
       <button class="burger" type="button" aria-expanded="false" aria-controls="menu">
         <span class="sr burger-label">Ouvrir le menu</span><i></i><i></i>
       </button>
@@ -49,271 +52,168 @@
   </header>
 
   <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
-    <div class="menu-tiles" aria-hidden="true">
-      <img src="./img/ordinateur-profil.webp" alt="" loading="lazy" decoding="async" width="1800" height="1500">
-      <img src="./img/herrera-accueil.webp" alt="" loading="lazy" decoding="async" width="1600" height="811">
-      <img class="contain sur-poudre" src="./img/chambre.webp" alt="" loading="lazy" decoding="async" width="948" height="929">
-      <img class="sur-rose" src="./img/avatar.webp" alt="" loading="lazy" decoding="async" width="829" height="1050">
-    </div>
-    <div class="menu-side">
-      <nav aria-label="Navigation principale">
-        <ul class="menu-links">
-          <li><a href="#accueil" data-tile="0">Accueil</a></li>
-          <li><a href="#projets" data-tile="1">Projets</a></li>
-          <li><a href="#services" data-tile="0">Services</a></li>
-          <li><a href="#parcours" data-tile="2">Parcours</a></li>
-          <li><a href="#contact" data-tile="3">Contact</a></li>
-        </ul>
-      </nav>
-      <ul class="menu-social">
-        <li><a href="https://www.linkedin.com/in/ibrahim-chougrani" target="_blank" rel="noopener">LinkedIn</a></li>
-        <li><a href="https://github.com/ibrahim-bot" target="_blank" rel="noopener">GitHub</a></li>
-      </ul>
-    </div>
+    <ul class="menu-links">
+      <li><a href="#expertises">Expertises</a></li>
+      <li><a href="#experiences">Expériences</a></li>
+      <li><a href="#realisations">Réalisations</a></li>
+      <li><a href="#stack">Stack</a></li>
+      <li><a href="#a-propos">À propos</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <ul class="menu-social">
+      <li><a href="mailto:ibrahim.chougrani1@gmail.com">E-mail</a></li>
+      <li><a href="https://www.linkedin.com/in/ibrahim-chougrani" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/ibrahim-bot" target="_blank" rel="noopener">GitHub</a></li>
+    </ul>
   </div>
 
   <main id="contenu">
-    <section class="hero" id="accueil" data-bg="craie" data-blobs>
-      <div class="hero-stage">
-        <img class="hero-poster" src="./img/ordinateur.webp" width="1400" height="1200" alt="" fetchpriority="high">
-        <canvas aria-hidden="true"></canvas>
-      </div>
+    <!-- 01. Accueil -->
+    <section class="hero" id="accueil" data-bg="noir">
       <div class="hero-text">
-        <h1>
-          <span class="wide">Je crée des sites web</span>
-          <span class="serif">pour les entreprises <br>et les particuliers</span>
-        </h1>
-      </div>
-      <div class="hero-card">
-        <p><span class="dot"></span>Disponible en freelance</p>
-        <p class="hero-card-city">Lyon</p>
-        <button class="btn motion-on" type="button" data-motion="oui">Activer les animations</button>
-      </div>
-    </section>
-
-    <section class="idea" data-bg="bordeaux" data-tone="dark">
-      <div class="idea-pin">
-        <h2 class="sr">Ma façon de voir les choses</h2>
-        <p class="idea-row serif" data-row="-1"><span>Rien n’arrive au hasard</span><span aria-hidden="true">Rien n’arrive au hasard</span><span aria-hidden="true">Rien n’arrive au hasard</span></p>
-        <p class="idea-row wide" data-row="1"><span>Rien ne se perd, rien ne se crée, tout se transforme</span><span aria-hidden="true">Rien ne se perd, rien ne se crée, tout se transforme</span></p>
-        <div class="idea-photo"><img src="./img/avatar-envol.webp" width="1150" height="1083" alt="Avatar d’Ibrahim en petits cubes, dont une partie s’envole" loading="lazy" decoding="async"></div>
-        <div class="idea-sign" data-signature="Signature d’Ibrahim Chougrani"></div>
-      </div>
-    </section>
-
-    <section class="statement" data-bg="cendre">
-      <p data-split>J’aime apprendre, aider et rencontrer des gens. Créer un site, c’est faire les trois à la fois.</p>
-    </section>
-
-    <section class="path" id="parcours" data-bg="cendre">
-      <div class="path-pin">
-        <div class="path-track">
-          <div class="path-head">
-            <h2><span class="serif">Mon</span> <span class="wide">parcours</span></h2>
-            <p>Six ans d’expérience en grande distribution, en logistique et sur le web.</p>
-          </div>
-          <article class="stop" style="--y:12">
-            <h3><time>2017</time>Epitech, Lyon</h3>
-            <p>Linux, cybersécurité et premiers projets en C, Python et JavaScript.</p>
-          </article>
-          <figure class="path-photo tall" style="--y:18" data-drift="-0.05">
-            <img src="./img/chambre.webp" width="948" height="929" alt="L’avatar d’Ibrahim code à son bureau, dans une chambre en cubes" loading="lazy" decoding="async">
-          </figure>
-          <article class="stop" style="--y:58">
-            <h3><time>2018</time>E-satisfaction, Limonest</h3>
-            <p>Stage&nbsp;: un wiki en ligne et des tâches automatisées en PHP et Python.</p>
-          </article>
-          <article class="stop" style="--y:16">
-            <h3><time>2019</time>42 Lyon</h3>
-            <p>Trois ans à apprendre entre étudiants&nbsp;: algorithmes, réseaux, systèmes, web et mobile.</p>
-          </article>
-          <figure class="path-photo code" style="--y:46" data-drift="0.06">
-            <img src="./img/ordinateur-profil.webp" width="1800" height="1500" alt="" loading="lazy" decoding="async">
-          </figure>
-          <article class="stop" style="--y:20">
-            <h3><time>2020</time>Développeur web freelance</h3>
-            <p>Des sites et des applications, du premier échange jusqu’à la livraison.</p>
-          </article>
-          <article class="stop" style="--y:60">
-            <h3><time>2022</time>Mecalux, Lyon</h3>
-            <p>Des logiciels en C# et .NET&nbsp;: conception, performances et tests.</p>
-          </article>
-          <figure class="path-photo shop" style="--y:12" data-drift="-0.05">
-            <img src="./img/boutique.webp" width="926" height="776" alt="Une boutique en cubes qui sort d’un ordinateur portable" loading="lazy" decoding="async">
-          </figure>
-          <article class="stop" style="--y:54">
-            <h3><time>2024</time>Socara, E.Leclerc</h3>
-            <p>Une application métier utilisée par la centrale et plus de 40 magasins.</p>
-          </article>
-          <article class="stop now" style="--y:26">
-            <h3><time>2026</time>Votre projet</h3>
-            <p>Je suis disponible en freelance.</p>
-            <a class="btn" href="#contact"><span class="roll" data-t="En parler">En parler</span></a>
-          </article>
+        <p class="hero-id"><strong>Développeur logiciel &amp; web</strong> Applications métier · .NET / C# · Développement web</p>
+        <h1><span class="l"><span>Je développe</span></span> <span class="l"><span>des solutions</span></span> <span class="l"><span>numériques.</span></span></h1>
+        <p class="hero-sub">Du logiciel métier au web.</p>
+        <p class="hero-intro">J’imagine et développe des applications professionnelles et des expériences web sur mesure. Du développement technique à l’interface utilisateur, je transforme les idées et les besoins en solutions concrètes.</p>
+        <div class="hero-actions">
+          <a class="btn btn-big" href="#realisations">Découvrir mes réalisations</a>
+          <a class="btn btn-big btn-ligne" href="#contact">Me contacter</a>
         </div>
       </div>
+      <div class="hero-stage">
+        <img class="hero-poster" src="./img/ordinateur.webp" width="1284" height="1200" alt="" fetchpriority="high">
+        <canvas aria-hidden="true"></canvas>
+        <button class="btn btn-ligne motion-on" type="button" data-motion="oui">Activer les animations</button>
+      </div>
+      <nav class="acces" aria-label="Mes deux expertises">
+        <a href="#applicatif" data-face="back">
+          <span class="acces-titre">Développement applicatif</span>
+          <span class="acces-detail">C#, .NET, SQL, Oracle</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5 12l7 7 7-7"/></svg>
+        </a>
+        <a href="#web" data-face="front">
+          <span class="acces-titre">Développement web</span>
+          <span class="acces-detail">Sites, e-commerce, applications web</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5 12l7 7 7-7"/></svg>
+        </a>
+      </nav>
     </section>
 
-    <section class="sides" data-bg="craie">
-      <div class="side side-code">
-        <img src="./img/ordinateur-profil.webp" width="1800" height="1500" alt="" loading="lazy" decoding="async">
-        <div class="side-text">
-          <h2><span class="serif">Côté</span><span class="wide">code</span></h2>
-          <svg class="scribble" viewBox="0 0 400 180" fill="none" aria-hidden="true"><path d="M338 46C270 4 96 2 40 62C-8 118 88 170 214 164C330 158 402 112 370 68C344 34 236 18 128 40"/></svg>
-          <p>Du site d’un artisan au logiciel utilisé chaque jour en magasin.</p>
-          <a class="btn" href="#projets"><span class="roll" data-t="Voir les projets">Voir les projets</span></a>
+    <!-- 02. Expertises -->
+    <div id="expertises">
+      <h2 class="sr">Mes expertises</h2>
+      <section class="ex ex-app" id="applicatif" data-bg="anthracite">
+        <div class="ex-texte">
+          <p class="ex-nom">Développement applicatif</p>
+          <h3 data-split>Concevoir des logiciels utiles et performants.</h3>
+          <p class="ex-intro">Je participe à la conception et à l’évolution d’applications métier destinées à répondre aux besoins opérationnels des entreprises.</p>
+          <ul class="competences">
+            <li>C#</li><li>.NET</li><li>SQL</li><li>Oracle</li><li>Développement logiciel</li><li>Tests et optimisation</li><li>Applications métier</li>
+          </ul>
         </div>
-      </div>
-      <div class="side side-life">
-        <img src="./img/avatar-bob.webp" width="900" height="1100" alt="L’avatar d’Ibrahim, bob noir sur la tête et manette en main" loading="lazy" decoding="async">
-        <div class="side-text">
-          <h2><span class="serif">Hors</span><span class="wide">code</span></h2>
-          <svg class="scribble" viewBox="0 0 400 180" fill="none" aria-hidden="true"><path d="M338 46C270 4 96 2 40 62C-8 118 88 170 214 164C330 158 402 112 370 68C344 34 236 18 128 40"/></svg>
-          <p>Jeux vidéo, football, natation et piano. Et toujours quelque chose à apprendre.</p>
-        </div>
-      </div>
-    </section>
+        <!-- @tableau -->
+      </section>
 
-    <section class="work" id="projets" data-bg="noir" data-tone="dark">
-      <header class="work-head">
-        <h2><span class="wide">Projets</span> <span class="serif">en vrai</span></h2>
+      <section class="ex ex-web" id="web" data-bg="bordeaux">
+        <div class="ex-ecrans" aria-hidden="true">
+          <img class="ecran ecran-1" src="./img/herrera-accueil.webp" width="1600" height="811" alt="" loading="lazy" decoding="async">
+          <img class="ecran ecran-2" src="./img/yuumiam-accueil.webp" width="1600" height="1000" alt="" loading="lazy" decoding="async">
+          <img class="ecran ecran-3" src="./img/yuumiam-mobile-commande.webp" width="780" height="1688" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="ex-texte">
+          <p class="ex-nom">Développement web</p>
+          <h3 data-split>Donner vie aux idées sur le web.</h3>
+          <p class="ex-intro">Je conçois des sites internet et des applications web sur mesure, en accordant une attention particulière au design, à l’expérience utilisateur et aux performances.</p>
+          <ul class="competences">
+            <li>Front-end et back-end</li><li>Sites vitrines</li><li>E-commerce</li><li>Applications web</li><li>Responsive design</li><li>Interfaces utilisateur</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <!-- 03. Expériences -->
+    <section class="xp" id="experiences" data-bg="noir">
+      <header class="tete">
+        <h2 data-split>Expériences professionnelles</h2>
+        <p>Six ans dans la grande distribution, la logistique et le web.</p>
       </header>
-
-      <article class="feature">
-        <div class="feature-media">
-          <img src="./img/herrera-accueil.webp" width="1600" height="811" alt="Page d’accueil du site Herrera : « L’artisan qui sublime votre salle de bain »" loading="lazy" decoding="async">
-        </div>
-        <div class="feature-info">
-          <h3>Herrera</h3>
-          <p class="feature-kind">Site vitrine pour un artisan à Mèze</p>
-          <p>Plomberie, électricité, climatisation et carrelage. Le visiteur demande un devis ou appelle en urgence en un geste, et compare les chantiers avant et après en faisant glisser une poignée.</p>
-        </div>
-        <div class="feature-side">
-          <img src="./img/herrera-avant-apres.webp" width="1280" height="900" alt="Comparateur avant et après de deux salles de bain sur le site Herrera" loading="lazy" decoding="async">
-        </div>
-      </article>
-
-      <div class="grid">
-        <div class="grid-col" data-speed="-6">
-          <article class="tile">
-            <a href="https://github.com/ibrahim-bot/Yuumiam" target="_blank" rel="noopener">
-              <div class="tile-media"><img src="./img/yuumiam-accueil.webp" width="1280" height="960" alt="Page d’accueil du site Yuumiam Dessert" loading="lazy" decoding="async"></div>
-              <div class="tile-text"><h3>Yuumiam Dessert</h3><p>Commande de pâtisseries&nbsp;: parfums, panier et envoi sur WhatsApp.</p></div>
-              <p class="tile-tag">JavaScript <b>GitHub</b></p>
-            </a>
-          </article>
-          <article class="tile">
-            <div class="tile-media"><canvas data-scene="prospection" aria-hidden="true"></canvas></div>
-            <div class="tile-text"><h3>Outil de prospection</h3><p>Repère des entreprises locales grâce à Google Places.</p></div>
-            <p class="tile-tag">Python <b>Personnel</b></p>
-          </article>
-        </div>
-        <div class="grid-col" data-speed="10">
-          <article class="tile">
-            <a href="https://github.com/ibrahim-bot/42-Cub3d" target="_blank" rel="noopener">
-              <div class="tile-media"><canvas data-scene="cub3d" aria-hidden="true"></canvas></div>
-              <div class="tile-text"><h3>Cub3D</h3><p>Un moteur 3D écrit en C à 42. Ici, sa carte rejouée en JavaScript.</p></div>
-              <p class="tile-tag">C <b>GitHub</b></p>
-            </a>
-          </article>
-          <article class="tile tile-you">
-            <a href="#contact">
-              <div class="tile-media"><svg viewBox="0 0 200 150" fill="none" aria-hidden="true"><path d="M100 34V116M59 75H141"/></svg></div>
-              <div class="tile-text"><h3>Votre projet</h3><p>La place est libre.</p></div>
-              <p class="tile-tag">2026 <b>À écrire</b></p>
-            </a>
-          </article>
-        </div>
-        <div class="grid-col" data-speed="-12">
-          <article class="tile">
-            <div class="tile-media"><canvas data-scene="terrain" aria-hidden="true"></canvas></div>
-            <div class="tile-text"><h3>Jeu vidéo</h3><p>Un projet personnel sous Unreal Engine 5, en cours.</p></div>
-            <p class="tile-tag">Unreal <b>En cours</b></p>
-          </article>
-          <article class="tile">
-            <a href="https://github.com/ibrahim-bot/42-IRC" target="_blank" rel="noopener">
-              <div class="tile-media"><canvas data-scene="irc" aria-hidden="true"></canvas></div>
-              <div class="tile-text"><h3>Serveur IRC</h3><p>Un serveur de discussion en C++, réalisé à 42.</p></div>
-              <p class="tile-tag">C++ <b>GitHub</b></p>
-            </a>
-          </article>
-        </div>
-      </div>
+      <ol class="postes"><!-- @experiences --></ol>
+      <h2 class="xp-formation">Formation</h2>
+      <ol class="postes"><!-- @formations --></ol>
     </section>
 
-    <section class="services" id="services" data-bg="craie">
-      <h2><span class="serif">Ce que je fais</span> <span class="wide">pour vous</span></h2>
-      <ul class="service-list">
-        <li class="service"><h3>Site vitrine</h3><p>Présenter votre activité, rassurer et donner envie de vous appeler.</p></li>
-        <li class="service"><h3>E-commerce</h3><p>Vendre en ligne, de la fiche produit jusqu’au panier.</p></li>
-        <li class="service"><h3>Application</h3><p>Un outil sur mesure, pour vous ou pour vos équipes.</p></li>
-      </ul>
-      <div class="service-note">
-        <a class="btn" href="#contact"><span class="roll" data-t="Demander un devis">Demander un devis</span></a>
-      </div>
+    <!-- 04. Réalisations -->
+    <section class="work" id="realisations" data-bg="anthracite">
+      <header class="tete">
+        <h2 data-split>Mes réalisations</h2>
+        <div class="filtres" role="group" aria-label="Filtrer les projets"><!-- @filtres --></div>
+      </header>
+      <ul class="tuiles"><!-- @projets --></ul>
+      <p class="sr" aria-live="polite" data-compte></p>
     </section>
 
-    <section class="tools" data-bg="craie">
-      <div class="tools-head">
-        <h2><span class="wide">Mes</span> <span class="serif">outils</span></h2>
-        <p>Et aussi .NET, SQL, Oracle, Python, WordPress et Git, utilisés au travail ou en formation.</p>
-      </div>
-      <div class="tools-sign" data-code aria-hidden="true"></div>
-      <div class="tools-band"><ul class="tools-row"></ul></div>
+    <!-- 05. Stack technique -->
+    <section class="stack" id="stack" data-bg="noir">
+      <header class="tete">
+        <h2 data-split>Stack technique</h2>
+        <p>Chaque outil, et l’endroit où je m’en suis servi.</p>
+      </header>
+      <div class="domaines"><!-- @stack --></div>
     </section>
 
-    <section class="online" data-bg="craie">
-      <h2><span class="wide">Retrouvez-moi</span><span class="serif">en ligne</span></h2>
-      <div class="fan" aria-hidden="true">
-        <div class="fan-wheel">
-          <img src="./img/yuumiam-commande.webp" alt="" loading="lazy" decoding="async" width="1280" height="960">
-          <img class="sur-poudre" src="./img/avatar-bob.webp" alt="" loading="lazy" decoding="async" width="900" height="1100">
-          <img src="./img/herrera-accueil.webp" alt="" loading="lazy" decoding="async" width="1600" height="811">
-          <img src="./img/avatar.webp" alt="" loading="lazy" decoding="async" width="829" height="1050">
-          <img class="contain" src="./img/ordinateur-profil.webp" alt="" loading="lazy" decoding="async" width="1800" height="1500">
-          <img src="./img/herrera-avant-apres.webp" alt="" loading="lazy" decoding="async" width="1280" height="900">
-          <img class="sur-rose" src="./img/avatar-casque.webp" alt="" loading="lazy" decoding="async" width="700" height="900">
-        </div>
+    <!-- 06. À propos -->
+    <section class="propos" id="a-propos" data-bg="craie" aria-label="À propos">
+      <h2 data-split>Rien ne se perd, <br>tout se transforme.</h2>
+      <div class="propos-texte">
+        <p class="chapo">J’y pense à chaque fois que je reprends un programme existant : comprendre ce qui est déjà là, garder ce qui fonctionne, transformer le reste.</p>
+        <p>J’ai appris à Epitech puis à 42 Lyon, deux écoles où l’on avance par projets et où l’on apprend beaucoup des autres. Ensuite, j’ai travaillé des deux côtés : en direct avec des clients pour leurs sites, puis en entreprise sur des logiciels que des équipes utilisent toute la journée.</p>
+        <p>Les deux se répondent. Le logiciel métier demande de la rigueur sur les données, les performances et les tests. Le web oblige à soigner ce que l’on voit et à écouter la personne qui va s’en servir. Je garde ces réflexes d’un projet à l’autre.</p>
+        <p>Ce que j’aime dans ce métier : apprendre, rencontrer des gens et leur être utile.</p>
       </div>
-      <ul class="online-links">
-        <li><a href="https://www.linkedin.com/in/ibrahim-chougrani" target="_blank" rel="noopener"><span class="roll" data-t="LinkedIn">LinkedIn</span></a></li>
-        <li><a href="https://github.com/ibrahim-bot" target="_blank" rel="noopener"><span class="roll" data-t="GitHub">GitHub</span></a></li>
-      </ul>
+      <dl class="propos-faits">
+        <div><dt>Basé à</dt><dd>Lyon</dd></div>
+        <div><dt>Disponible</dt><dd>En freelance (régie ou forfait) et en CDI</dd></div>
+        <div><dt>Langues</dt><dd>Français, anglais (B1), espagnol (A1)</dd></div>
+        <div><dt>En dehors du code</dt><dd>Piano, football, natation et jeux vidéo</dd></div>
+      </dl>
     </section>
   </main>
 
-  <footer class="end" id="contact" data-bg="rose" data-tone="dark">
-    <div class="end-panel">
-      <svg class="end-tab" viewBox="0 0 300 40" aria-hidden="true"><path d="M0 40C38 40 34 0 72 0H228C266 0 262 40 300 40Z"/></svg>
-      <div class="end-sign" data-signature></div>
-      <h2><span class="wide">Un projet&nbsp;?</span> <span class="serif">Parlons-en.</span></h2>
-      <nav class="end-links" aria-label="Pages">
-        <ul>
-          <li><a href="#projets">Projets</a></li>
-          <li><a href="#services">Services</a></li>
-          <li><a href="#parcours">Parcours</a></li>
-        </ul>
-      </nav>
+  <!-- 07. Contact et signature finale -->
+  <footer class="end" id="contact" data-bg="bordeaux">
+    <h2 data-split>On travaille ensemble ?</h2>
+    <p class="end-intro">Une application à faire évoluer, un site à créer, un poste à pourvoir : écrivez-moi.</p>
+    <div class="end-scene">
+      <div class="end-sign" data-signature="Signature d’Ibrahim Chougrani"></div>
+      <!-- Séquence de l’avatar : l’écran apparaît par-dessus (src/js/hero.js, initPortrait). À conserver telle quelle. -->
       <div class="end-portrait">
         <img src="./img/avatar.webp" width="829" height="1050" alt="Avatar d’Ibrahim Chougrani en costume clair" loading="lazy" decoding="async">
         <canvas aria-hidden="true"></canvas>
       </div>
-      <nav class="end-links end-social" aria-label="Réseaux">
-        <ul>
-          <li><a href="https://www.linkedin.com/in/ibrahim-chougrani" target="_blank" rel="noopener">LinkedIn</a></li>
-          <li><a href="https://github.com/ibrahim-bot" target="_blank" rel="noopener">GitHub</a></li>
-        </ul>
-      </nav>
-      <div class="end-cta">
-        <a class="btn btn-big" href="mailto:ibrahim.chougrani1@gmail.com?subject=Un%20projet%20de%20site"><span class="roll" data-t="M’écrire">M’écrire</span></a>
+      <div class="end-ecrire">
+        <a class="btn btn-big btn-clair" href="mailto:ibrahim.chougrani1@gmail.com">M’écrire</a>
         <button class="copy" type="button" data-copy="ibrahim.chougrani1@gmail.com"><span>ibrahim.chougrani1@gmail.com</span><b aria-live="polite">Copier</b></button>
       </div>
-      <div class="end-legal">
-        <p>© 2026 Ibrahim Chougrani</p>
-        <button type="button" data-motion-toggle>Réduire les animations</button>
-      </div>
+      <ul class="end-links">
+        <li><a href="https://www.linkedin.com/in/ibrahim-chougrani" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/ibrahim-bot" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="./CV-Ibrahim-Chougrani.pdf" download>Télécharger mon CV</a></li>
+      </ul>
+    </div>
+    <div class="end-legal">
+      <p>© 2026 Ibrahim Chougrani, développeur logiciel &amp; web à Lyon</p>
+      <button type="button" data-motion-toggle>Réduire les animations</button>
     </div>
   </footer>
+
+  <dialog class="etudes" aria-label="Étude de cas" data-lenis-prevent>
+    <div class="etudes-barre">
+      <button type="button" data-etude-pas="-1">Précédent</button>
+      <button type="button" data-etude-pas="1">Suivant</button>
+      <button type="button" class="etudes-fermer" data-etude-fermer>Fermer</button>
+    </div>
+    <!-- @etudes -->
+  </dialog>
 
   <script type="module" src="/src/main.js"></script>
 </body>

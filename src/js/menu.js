@@ -1,3 +1,4 @@
+// Menu plein écran (tablette et mobile).
 import gsap from 'gsap'
 
 export const initMenu = ({ reduced, lock, unlock, go }) => {
@@ -7,15 +8,8 @@ export const initMenu = ({ reduced, lock, unlock, go }) => {
   const label = burger.querySelector('.burger-label')
   const outside = ['main', 'footer', '.nav-name', '.nav-actions .btn'].map((s) => document.querySelector(s))
   const links = [...menu.querySelectorAll('.menu-links a')]
-  const tiles = [...menu.querySelectorAll('.menu-tiles img')]
+  const d = reduced ? 0 : 1
   let open = false
-
-  const light = (i) => tiles.forEach((t, k) => t.classList.toggle('on', k === i))
-  for (const a of links) {
-    const on = () => light(Number(a.dataset.tile))
-    a.addEventListener('pointerenter', on)
-    a.addEventListener('focus', on)
-  }
 
   const toggle = (next, target) => {
     if (next === open) return
@@ -24,26 +18,18 @@ export const initMenu = ({ reduced, lock, unlock, go }) => {
     burger.setAttribute('aria-expanded', String(open))
     label.textContent = open ? 'Fermer le menu' : 'Ouvrir le menu'
     for (const el of outside) el.inert = open
-    gsap.killTweensOf([menu, ...links, ...tiles])
-    const d = reduced ? 0 : 1
+    gsap.killTweensOf([menu, ...links])
     if (open) {
       menu.hidden = false
-      light(0)
       lock()
-      gsap.fromTo(menu, { clipPath: 'ellipse(120% 0% at 50% 0%)' }, { clipPath: 'ellipse(120% 130% at 50% 0%)', duration: 0.9 * d, ease: 'site' })
-      gsap.fromTo(links, { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.7 * d, stagger: 0.05 * d, delay: 0.25 * d, ease: 'power3.out' })
-      gsap.fromTo(tiles, { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8 * d, stagger: 0.06 * d, delay: 0.2 * d, ease: 'power3.out' })
+      gsap.fromTo(menu, { clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.6 * d, ease: 'site' })
+      gsap.fromTo(links, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6 * d, stagger: 0.035 * d, delay: 0.18 * d, ease: 'power3.out' })
       return
     }
     unlock()
     if (target) go(target)
     else burger.focus({ preventScroll: true })
-    gsap.to(menu, {
-      clipPath: 'ellipse(120% 0% at 50% 0%)',
-      duration: 0.7 * d,
-      ease: 'site',
-      onComplete: () => { menu.hidden = true },
-    })
+    gsap.to(menu, { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.45 * d, ease: 'site', onComplete: () => { menu.hidden = true } })
   }
 
   burger.addEventListener('click', () => toggle(!open))
@@ -54,6 +40,8 @@ export const initMenu = ({ reduced, lock, unlock, go }) => {
     e.stopPropagation()
     toggle(false, a.hash)
   })
+  // Le bouton du menu disparaît sur grand écran : on ferme pour ne pas rester bloqué.
+  matchMedia('(min-width: 1100px)').addEventListener('change', (e) => e.matches && toggle(false))
   document.addEventListener('keydown', (e) => {
     if (!open) return
     if (e.key === 'Escape') return toggle(false)

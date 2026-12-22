@@ -1,5 +1,6 @@
-// Héros : on calcule deux rendus de l'ordinateur à chaque image,
+// Accueil : on calcule deux rendus de l'ordinateur à chaque image,
 // puis le masque liquide décide lequel est visible.
+// Le même masque sert à la séquence de l'avatar (initPortrait, en bas de fichier).
 import * as THREE from 'three'
 import { FullScreenQuad } from 'three/examples/jsm/postprocessing/Pass.js'
 import { Fluid, revealMaterial } from './fluid.js'
@@ -50,15 +51,11 @@ const loopWhileVisible = (host, frame) => {
 }
 
 export const initHero = async ({ host, canvas, reduced }) => {
-  await Promise.all([
-    document.fonts.load('800 40px "Mona Sans Variable"'),
-    document.fonts.load('400 40px "Gloock"'),
-  ]).catch(() => {})
-
   const renderer = makeRenderer(canvas)
-  const { scene, camera, computer, code } = createStage(renderer)
+  const { scene, camera, computer, code } = await createStage(renderer)
   const quad = new FullScreenQuad(revealMaterial())
   const u = quad.material.uniforms
+  u.uEdge.value.set('#b04a5c')
   const size = new THREE.Vector2()
   let fluid, front, back
   let layout = { dist: 12, y: 0 }
@@ -80,13 +77,7 @@ export const initHero = async ({ host, canvas, reduced }) => {
     camera.aspect = aspect
     // L'ordinateur doit tenir en largeur comme en hauteur.
     const tan = Math.tan((camera.fov * Math.PI) / 360)
-    const portrait = aspect < 0.9
-    // Fenêtre presque carrée : on recule et on remonte pour dégager les textes du bas.
-    const stacked = !portrait && w < 900
-    const square = !portrait && aspect < 1.45
-    const byHeight = (portrait ? 3.7 : stacked ? 4.5 : square ? 3.35 : 2.95) / tan
-    const byWidth = 2.45 / (tan * aspect)
-    layout = { dist: Math.max(byHeight, byWidth), y: portrait ? -1.05 : stacked ? -1.75 : square ? -0.62 : 0 }
+    layout = { dist: Math.max(2.85 / tan, 3.05 / (tan * aspect)) + 1.2, y: 0.16 }
     camera.updateProjectionMatrix()
 
     front?.dispose()
@@ -116,19 +107,28 @@ export const initHero = async ({ host, canvas, reduced }) => {
   })
 
   // Sans souris, un tracé automatique passe sur l'écran pour montrer l'effet.
-  const path = (t) => {
-    const portrait = size.x / size.y < 0.9
-    return {
-      x: 0.5 + Math.sin(t * 0.9) * (portrait ? 0.3 : 0.15) + Math.sin(t * 2.3) * 0.03,
-      y: (portrait ? 0.64 : 0.6) + Math.cos(t * 1.35) * (portrait ? 0.1 : 0.17),
-    }
-  }
+  const path = (t) => ({
+    x: 0.5 + Math.sin(t * 0.9) * 0.22 + Math.sin(t * 2.3) * 0.03,
+    y: 0.6 + Math.cos(t * 1.35) * 0.15,
+  })
   let ghost = path(0)
   let ghostTime = 0
 
+  // Face demandée par les deux accès du bas (null : jeu libre du pointeur).
+  let face = null
+  let sweep = 1
+  // De larges traits descendent sur l'ordinateur et découvrent toute la face du code.
+  const cover = (dt) => {
+    if (sweep >= 1) return
+    const y = (v) => 0.98 - v * 0.96
+    const next = Math.min(1, sweep + dt / 0.55)
+    for (const x of [0.22, 0.5, 0.78]) fluid.stroke(x, y(sweep), x, y(next), { radius: 0.05, ink: 0.9, force: 1.5 })
+    sweep = next
+  }
+
   const draw = (dt, time) => {
     ease.lerp(aim, 1 - Math.exp(-dt * 3.2))
-    computer.group.rotation.y = ease.x * 0.24
+    computer.group.rotation.y = -0.2 + ease.x * 0.24
     camera.position.set(0, 0.95 - ease.y * 0.35 + scroll * 1.4, layout.dist)
     camera.lookAt(0, layout.y + scroll * 0.5, 0)
 
@@ -174,14 +174,19 @@ export const initHero = async ({ host, canvas, reduced }) => {
   loopWhileVisible(host, (dt, time) => {
     watchSpeed()
     idle += dt
-    if (idle > 1.6 && !reduced) {
+    if (face === 'back') cover(reduced ? 1 : dt)
+    if (idle > 1.6 && !reduced && !face) {
       ghostTime += dt
       const next = path(ghostTime)
       fluid.stroke(ghost.x, ghost.y, next.x, next.y, { radius: 0.011, ink: 0.2, force: 8 })
       ghost = next
       aim.set(Math.sin(time * 0.5) * 0.45, Math.cos(time * 0.4) * 0.3)
     }
-    if (reduced) {
+    if (face) {
+      fluid.fade = face === 'back' ? 0 : 3.5
+      posed = false
+      idle = 0
+    } else if (reduced) {
       // Animations réduites : une partie du code reste visible, sans mouvement.
       const still = idle > 2.4
       fluid.fade = still ? 0 : 0.62
@@ -189,12 +194,22 @@ export const initHero = async ({ host, canvas, reduced }) => {
         posed = true
         fluid.stroke(0.6, 0.86, 0.52, 0.3, { radius: 0.016, ink: 1.1, force: 0 })
       }
+    } else {
+      // Après un survol, le code s'efface vite, puis on revient au rythme normal.
+      fluid.fade += (0.62 - fluid.fade) * (1 - Math.exp(-dt * 0.8))
     }
     draw(dt, time)
   })
   draw(0.016, 0)
 
-  return { setScroll: (v) => { scroll = v } }
+  return {
+    setScroll: (v) => { scroll = v },
+    setFace: (next) => {
+      if (face === 'back' && next !== 'back') fluid.fade = 2.4
+      if (next === 'back' && face !== 'back') sweep = 0
+      face = next
+    },
+  }
 }
 
 // Même effet sur deux images fixes (portrait en bas de page).
