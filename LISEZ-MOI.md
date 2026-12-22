@@ -30,6 +30,7 @@ git push
 | Les captures | `public/img` |
 | Les couleurs et les tailles | `src/styles/main.css` (variables en haut du fichier) |
 | Les couleurs de fond des sections | `src/js/backdrop.js` (`THEMES`) et `src/styles/main.css` (`data-bg`) |
+| L'image affichée sur l'ordinateur | `public/img/portfolio-accueil.webp` (1200 × 900) |
 | Le code affiché sur l'ordinateur | `src/js/screens.js` (`CODE`) |
 
 `src/templates` transforme les données en HTML au moment du build.

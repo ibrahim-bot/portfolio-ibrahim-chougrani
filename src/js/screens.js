@@ -1,5 +1,5 @@
 // Les deux écrans de l'ordinateur, dessinés sur des <canvas> :
-//  - devant : un site livré, celui d'Herrera
+//  - devant : l'accueil de ce portfolio
 //  - derrière : du C#
 import * as THREE from 'three'
 
@@ -17,13 +17,16 @@ const canvasTexture = (renderer) => {
   return { ctx: canvas.getContext('2d'), texture }
 }
 
-// Vraie page d'accueil du site Herrera, recadrée au format de l'écran.
+// Capture de l'accueil du portfolio, au format de l'écran (4:3).
 export const createSiteScreen = async (renderer) => {
   const { ctx, texture } = canvasTexture(renderer)
   const image = new Image()
-  image.src = './img/herrera-accueil.webp'
+  image.src = './img/portfolio-accueil.webp'
   await image.decode()
-  ctx.drawImage(image, 236, 0, 1081, 811, 0, 0, W, H)
+  // Une petite marge, car le bord de l'écran est arrondi.
+  ctx.fillStyle = '#0b0a0a'
+  ctx.fillRect(0, 0, W, H)
+  ctx.drawImage(image, W * 0.03, H * 0.03, W * 0.94, H * 0.94)
   texture.needsUpdate = true
   return { texture }
 }
