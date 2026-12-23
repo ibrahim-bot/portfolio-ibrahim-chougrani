@@ -26,7 +26,7 @@ git push
 | Les technologies | `src/data/stack.js` |
 | Les chiffres du tableau de bord | `src/data/prospection.js` |
 | Les autres textes, l'e-mail, les liens | `index.html` |
-| Le CV | `public/CV-Ibrahim-Chougrani.pdf` (garder le même nom) |
+| Le CV | `cv/cv.html`, puis l'enregistrer en PDF depuis Chrome dans `public/CV-Ibrahim-Chougrani.pdf` (garder le même nom) |
 | Les captures | `public/img` |
 | Les couleurs et les tailles | `src/styles/main.css` (variables en haut du fichier) |
 | Les couleurs de fond des sections | `src/js/backdrop.js` (`THEMES`) et `src/styles/main.css` (`data-bg`) |

@@ -1,0 +1,71 @@
+/* CV au format A4, avec les couleurs et les polices du site (src/styles/main.css). */
+@import '../node_modules/@fontsource-variable/mona-sans/wdth.css';
+@import '../node_modules/@fontsource/gloock/latin.css';
+@import '../node_modules/@fontsource/gloock/latin-ext.css';
+
+@page { size: A4; margin: 0; }
+:root {
+  --noir: #0b0a0a;
+  --craie: #ece6dd;
+  --papier: #f8f5f0;
+  --encre: #1a1314;
+  --doux: #63554f;
+  --rouge: #8c1f35;
+  --rouge-clair: #df7083;
+  --ligne: rgb(26 19 20 / 0.2);
+  --bord: 13mm;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+body {
+  width: 210mm; height: 297mm; overflow: hidden; margin: 0 auto;
+  display: grid; grid-template: auto 1fr / 1fr 55mm; column-gap: 7mm;
+  background: var(--papier); color: var(--encre);
+  word-spacing: 0.07em;
+  font: 440 8.5pt/1.37 'Mona Sans Variable', system-ui, sans-serif;
+  /* Pas de ligatures : « C# » doit rester « C# » quand un logiciel de recrutement lit le PDF. */
+  font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'clig' 0, 'calt' 0, 'dlig' 0;
+}
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+strong { font-weight: 650; }
+
+/* En-tête, repris de l’accueil du site */
+.tete {
+  grid-column: 1 / -1;
+  display: grid; grid-template-columns: 1fr 54mm; column-gap: 6mm; align-items: center;
+  padding: 8mm var(--bord) 0; background: var(--noir) url('./courbes.svg') 0 0 / 100% 100%; color: var(--craie);
+}
+h1 { font: 400 33pt/1 'Gloock', Georgia, serif; letter-spacing: -0.02em; word-spacing: 0.08em; white-space: nowrap; }
+.titre { margin-top: 3.4mm; font-size: 15pt; line-height: 1.1; font-weight: 620; font-stretch: 112%; letter-spacing: -0.02em; word-spacing: 0.1em; }
+.dispo { margin-top: 1.2mm; font: 400 12.5pt/1.2 'Gloock', Georgia, serif; letter-spacing: -0.01em; color: var(--rouge-clair); }
+.profil { margin-top: 3.4mm; font-size: 8.8pt; line-height: 1.5; }
+.tete img { width: 54mm; display: block; }
+.contact {
+  grid-column: 1 / -1; display: flex; justify-content: space-between; margin-top: 4.5mm; padding: 2.8mm 0 3.2mm;
+  border-top: 0.25mm solid rgb(236 230 221 / 0.2); font-weight: 560;
+}
+
+/* Corps */
+main { padding: 6mm 0 0 var(--bord); }
+aside { padding: 6mm var(--bord) 0 0; }
+h2 { font-size: 13pt; line-height: 1; font-weight: 620; font-stretch: 112%; letter-spacing: -0.02em; word-spacing: 0.1em; }
+main section + section { margin-top: 4.8mm; }
+article { display: grid; grid-template-columns: 24mm 1fr; margin-top: 2.4mm; padding-top: 2.3mm; border-top: 0.25mm solid var(--ligne); }
+.annees { font: 400 10.5pt/1.3 'Gloock', Georgia, serif; white-space: nowrap; }
+.annees i { font: 600 8pt/1 'Mona Sans Variable', sans-serif; color: var(--rouge); }
+article h3 { font: 400 14pt/1 'Gloock', Georgia, serif; letter-spacing: -0.015em; }
+.poste { margin-top: 1.2mm; display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 4mm; }
+.quand { color: var(--doux); }
+article ul, .poste + p { margin-top: 1.1mm; }
+article li { padding-left: 3.6mm; background: linear-gradient(var(--rouge), var(--rouge)) 0 0.7em / 2mm 0.25mm no-repeat; }
+.outils { margin-top: 0.8mm; color: var(--rouge); font-weight: 560; }
+
+aside section + section { margin-top: 4.6mm; }
+aside p { text-wrap: balance; }
+aside span { white-space: nowrap; }
+aside h2 { margin-bottom: 1.8mm; }
+aside h3 { font-size: 8.5pt; font-weight: 650; margin-top: 1.4mm; }
+.competences h3 { color: var(--rouge); margin-top: 2.2mm; padding-top: 2mm; border-top: 0.25mm solid var(--ligne); }
+aside .grand { margin: 0.4mm 0; font: 400 14pt/1.2 'Gloock', Georgia, serif; letter-spacing: -0.015em; }
+.projets p { color: var(--doux); }
